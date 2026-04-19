@@ -6,23 +6,25 @@ import { DashboardMainPage } from './features/dashboard/pages/DashboardMainPage'
 import { PlansPage } from './features/plans/pages/PlansPage'
 import { RecommendationsPage } from './features/recommendations/pages/RecommendationsPage'
 import { Navigate, Route, Routes } from 'react-router'
-
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 function App() {
+  const queryClient = new QueryClient();
   return (
-    <Routes>
-      <Route path="/" element={<Navigate replace to="/login" />} />
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/register" element={<RegisterPage />} />
-      <Route path="/dashboard" element={<DashboardLayout />}>
-        <Route index element={<DashboardMainPage />} />
-        <Route path="planes" element={<PlansPage />} />
-        <Route path="recomendados" element={<RecommendationsPage />} />
-      </Route>
-      <Route path="/chat" element={<DashboardLayout />}>
-        <Route index element={<ChatPage />} />
-      </Route>
-    </Routes>
+      <QueryClientProvider client={queryClient}>
+        <Routes>
+          <Route path="/" element={<Navigate replace to="/login" />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/dashboard" element={<DashboardLayout />}>
+            <Route index element={<DashboardMainPage />} />
+            <Route path="planes" element={<PlansPage />} />
+            <Route path="recomendados" element={<RecommendationsPage />} />
+          </Route>
+          <Route path="/chat" element={<DashboardLayout />}>
+            <Route index element={<ChatPage />} />
+          </Route>
+        </Routes>
+      </QueryClientProvider>
   )
 }
-
 export default App
