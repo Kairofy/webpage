@@ -19,7 +19,7 @@ export const LoginPage = () => {
       </div>
       <LoginForm
         onSwitchToRegister={() => navigate('/register')}
-        onLoginSuccess={() => navigate('/chat')}
+        onLoginSuccess={() => navigate('/dashboard')}
       />
     </AuthPageShell>
   )
