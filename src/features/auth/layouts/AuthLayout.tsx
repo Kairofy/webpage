@@ -17,7 +17,7 @@ export const AuthPageShell = ({
     <main className="relative flex min-h-screen flex-col items-center justify-center gap-8 overflow-hidden px-5 py-8">
       <div
         aria-hidden="true"
-        className="absolute inset-0 scale-110 bg-cover bg-center bg-no-repeat blur-xl"
+        className="absolute inset-0 scale-110 bg-cover bg-center bg-no-repeat blur-[2px]"
         style={{ backgroundImage: `url(${AUTH_BACKGROUND_IMAGE})` }}
       />
       <div aria-hidden="true" className="absolute inset-0 bg-black/65" />
@@ -34,13 +34,6 @@ export const AuthPageShell = ({
           >
             Kairofy
           </a>
-
-          <button
-            type="button"
-            className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-auth-text-soft transition-colors hover:text-auth-primary"
-          >
-            Ayuda
-          </button>
         </header>
 
         <h1 id={titleId} className="sr-only">

@@ -1,10 +1,11 @@
-import type { ComponentProps } from 'react'
+import { useState, useMemo, type ComponentProps } from 'react'
 import { SocialButtons } from './SocialButtons'
 import {
   AUTH_INPUT_CLASS,
   AUTH_MUTED_TEXT_LINK_CLASS,
   AUTH_PRIMARY_BUTTON_CLASS,
 } from './authFormStyles'
+import { useLogin } from '../hooks/useLogin'
 
 type LoginFormProps = {
   onSwitchToRegister: () => void
@@ -15,40 +16,104 @@ export const LoginForm = ({
   onSwitchToRegister,
   onLoginSuccess,
 }: LoginFormProps) => {
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [errors, setErrors] = useState({ email: '', password: '' })
+  
+  const login = useLogin()
+
+  const validate = () => {
+    const newErrors = { email: '', password: '' }
+    let isValid = true
+
+    if (!email) {
+      newErrors.email = 'El correo es obligatorio'
+      isValid = false
+    } else if (!/\S+@\S+\.\S+/.test(email)) {
+      newErrors.email = 'Correo no válido'
+      isValid = false
+    }
+
+    if (!password) {
+      newErrors.password = 'La contraseña es obligatoria'
+      isValid = false
+    }
+
+    setErrors(newErrors)
+    return isValid
+  }
+
   const handleSubmit: NonNullable<ComponentProps<'form'>['onSubmit']> = (
     event,
   ) => {
     event.preventDefault()
-    onLoginSuccess()
+    
+    if (!validate()) return
+
+    login.mutate({ email, password }, {
+      onSuccess: () => {
+        onLoginSuccess()
+      }
+    })
   }
+
+  const globalError = useMemo(() => {
+    if (!login.error) return null
+    if (login.error.status === 401 || login.error.status === 404) {
+      return 'Credenciales incorrectas'
+    }
+    return 'Ocurrió un error al iniciar sesión'
+  }, [login.error])
 
   return (
     <form className="grid gap-[1.35rem]" onSubmit={handleSubmit} noValidate>
-      <label className="sr-only" htmlFor="email">
-        email
-      </label>
-      <input
-        className={AUTH_INPUT_CLASS}
-        id="email"
-        name="email"
-        placeholder="Email"
-        required
-        type="email"
-        autoComplete="email"
-      />
+      {globalError && (
+        <div className="rounded-lg bg-red-50 p-3 text-center text-xs font-semibold text-red-600 border border-red-100 animate-in fade-in slide-in-from-top-1">
+          {globalError}
+        </div>
+      )}
 
-      <label className="sr-only" htmlFor="password">
-        Contraseña
-      </label>
-      <input
-        className={AUTH_INPUT_CLASS}
-        id="password"
-        name="password"
-        placeholder="Contraseña"
-        required
-        type="password"
-        autoComplete="current-password"
-      />
+      <div className="space-y-1">
+        <label className="sr-only" htmlFor="email">
+          email
+        </label>
+        <input
+          className={`${AUTH_INPUT_CLASS} ${errors.email ? 'border-red-400 focus:border-red-500' : ''}`}
+          id="email"
+          name="email"
+          placeholder="Email"
+          required
+          type="email"
+          value={email}
+          onChange={(e) => {
+            setEmail(e.target.value)
+            if (errors.email) setErrors(prev => ({ ...prev, email: '' }))
+          }}
+          autoComplete="email"
+        />
+        {errors.email && <p className="px-1 text-[0.65rem] text-red-500">{errors.email}</p>}
+      </div>
+
+      <div className="space-y-1">
+        <label className="sr-only" htmlFor="password">
+          Contraseña
+        </label>
+        <input
+          className={`${AUTH_INPUT_CLASS} ${errors.password ? 'border-red-400 focus:border-red-500' : ''}`}
+          id="password"
+          name="password"
+          placeholder="Contraseña"
+          required
+          type="password"
+          value={password}
+          onChange={(e) => {
+            setPassword(e.target.value)
+            if (errors.password) setErrors(prev => ({ ...prev, password: '' }))
+          }}
+          autoComplete="current-password"
+        />
+        {errors.password && <p className="px-1 text-[0.65rem] text-red-500">{errors.password}</p>}
+      </div>
 
       <div className="mt-0.5 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
         <label
@@ -68,15 +133,19 @@ export const LoginForm = ({
           className={AUTH_MUTED_TEXT_LINK_CLASS}
           href="#"
         >
-          Olvidaste tu contrasena?
+          ¿Olvidaste tu contraseña?
         </a>
       </div>
-      <button className={AUTH_PRIMARY_BUTTON_CLASS} type="submit">
-        Continuar
+      <button 
+        className={AUTH_PRIMARY_BUTTON_CLASS} 
+        type="submit"
+        disabled={login.isPending}
+      >
+        {login.isPending ? 'Cargando...' : 'Continuar'}
       </button>
       <SocialButtons />
       <p className="pt-2 text-center text-[0.92rem] text-auth-text-muted">
-        No tienes cuenta?
+        ¿No tienes cuenta?
         <button
           type="button"
           onClick={onSwitchToRegister}
