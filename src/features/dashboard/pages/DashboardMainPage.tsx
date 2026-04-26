@@ -1,44 +1,32 @@
 import manizalesBackground from '../../../assets/manizales_background.jpg'
 import { RecentConversationItem } from '../components/RecentConversationItem'
 import { RecommendationCard } from '../components/RecommendationCard'
-
-const recentConversations = [
-  {
-    title: 'Exploracion Arquitectonica Manizales',
-    status: 'ACTIVA' as const,
-    lastMessageLabel: 'Ultimo mensaje hace 2 horas',
-  },
-  {
-    title: 'Planificacion Cata de Cafe Premium',
-    status: 'COMPLETADO' as const,
-    lastMessageLabel: 'Finalizado ayer',
-  },
-  {
-    title: 'Rutas de Senderismo en Villamaria',
-    status: 'COMPLETADO' as const,
-    lastMessageLabel: 'Finalizado el 18 de mayo',
-  },
-]
-
-const recommendations = [
-  {
-    title: 'Tour Cafetero de Altura',
-    subtitle: 'Vereda La Linda • 4h',
-    imageUrl: manizalesBackground,
-  },
-  {
-    title: 'Amanecer en el Nevado',
-    subtitle: 'Parque Los Nevados • 10h',
-    imageUrl: manizalesBackground,
-  },
-  {
-    title: 'Secretos del Centro Historico',
-    subtitle: 'Catedral Basilica • 3h',
-    imageUrl: manizalesBackground,
-  },
-]
+import { useDashboard } from '../hooks/useDashboard'
 
 export const DashboardMainPage = () => {
+  const { data, isLoading, error } = useDashboard()
+
+  if (isLoading) {
+    return (
+      <div className="flex h-96 items-center justify-center">
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-dashboard-primary border-t-transparent"></div>
+      </div>
+    )
+  }
+
+  if (error) {
+    return (
+      <div className="flex h-96 flex-col items-center justify-center gap-4">
+        <p className="text-red-500 font-semibold">Error al cargar el dashboard</p>
+        <p className="text-sm text-gray-500">{error.detail || 'Ocurrió un problema inesperado'}</p>
+      </div>
+    )
+  }
+
+  const recentConversations = data?.recent_conversations || []
+  const recommendations = data?.recommendations || []
+  const latestPlan = data?.latest_plan
+
   return (
     <section className="mx-auto w-full max-w-6xl py-6 sm:py-10">
       <header className="mb-12 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
@@ -57,41 +45,43 @@ export const DashboardMainPage = () => {
         </button>
       </header>
 
-      <section className="mb-14">
-        <h3 className="mb-4 text-xs font-semibold uppercase tracking-widest text-dashboard-text-main/55">
-          Tu Ultimo Plan Generado
-        </h3>
-        <article className="flex flex-col items-stretch gap-6 rounded-xl border border-dashboard-outline/30 bg-white/88 p-6 shadow-[0_12px_40px_rgba(29,27,26,0.04)] md:flex-row md:items-center">
-          <div className="h-32 w-full shrink-0 overflow-hidden rounded-lg md:w-48">
-            <img
-              src={manizalesBackground}
-              alt="Ruta de los Nevados y cafe"
-              className="h-full w-full object-cover grayscale opacity-85"
-            />
-          </div>
-          <div className="flex-1">
-            <h4 className="mb-2 font-display text-3xl font-bold text-dashboard-text-main">
-              Ruta de los Nevados y Cafe
-            </h4>
-            <div className="flex flex-wrap gap-5 text-xs text-dashboard-text-main/65">
-              <span className="inline-flex items-center gap-1">
-                <span className="material-symbols-outlined text-sm">location_on</span>6
-                paradas
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <span className="material-symbols-outlined text-sm">calendar_today</span>
-                Creado el 24 mayo, 2024
-              </span>
+      {latestPlan && (
+        <section className="mb-14">
+          <h3 className="mb-4 text-xs font-semibold uppercase tracking-widest text-dashboard-text-main/55">
+            Tu Ultimo Plan Generado
+          </h3>
+          <article className="flex flex-col items-stretch gap-6 rounded-xl border border-dashboard-outline/30 bg-white/88 p-6 shadow-[0_12px_40px_rgba(29,27,26,0.04)] md:flex-row md:items-center">
+            <div className="h-32 w-full shrink-0 overflow-hidden rounded-lg md:w-48">
+              <img
+                src={latestPlan.imageUrl || manizalesBackground}
+                alt={latestPlan.title}
+                className="h-full w-full object-cover grayscale opacity-85"
+              />
             </div>
-          </div>
-          <button
-            type="button"
-            className="rounded-full border border-dashboard-primary px-6 py-2 text-xs font-bold text-dashboard-primary transition-colors hover:bg-dashboard-primary hover:text-white"
-          >
-            VER DETALLE
-          </button>
-        </article>
-      </section>
+            <div className="flex-1">
+              <h4 className="mb-2 font-display text-3xl font-bold text-dashboard-text-main">
+                {latestPlan.title}
+              </h4>
+              <div className="flex flex-wrap gap-5 text-xs text-dashboard-text-main/65">
+                <span className="inline-flex items-center gap-1">
+                  <span className="material-symbols-outlined text-sm">location_on</span>
+                  {latestPlan.stops_count} paradas
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <span className="material-symbols-outlined text-sm">calendar_today</span>
+                  Creado el {new Date(latestPlan.created_at).toLocaleDateString()}
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              className="rounded-full border border-dashboard-primary px-6 py-2 text-xs font-bold text-dashboard-primary transition-colors hover:bg-dashboard-primary hover:text-white"
+            >
+              VER DETALLE
+            </button>
+          </article>
+        </section>
+      )}
 
       <section className="mb-14">
         <div className="mb-6 flex items-center justify-between">
@@ -107,14 +97,18 @@ export const DashboardMainPage = () => {
         </div>
 
         <div className="space-y-3">
-          {recentConversations.map((conversation) => (
-            <RecentConversationItem
-              key={conversation.title}
-              title={conversation.title}
-              status={conversation.status}
-              lastMessageLabel={conversation.lastMessageLabel}
-            />
-          ))}
+          {recentConversations.length > 0 ? (
+            recentConversations.map((conversation: any) => (
+              <RecentConversationItem
+                key={conversation.id || conversation.title}
+                title={conversation.title}
+                status={conversation.status}
+                lastMessageLabel={conversation.last_message_at ? `Hace ${conversation.last_message_at}` : 'Sin mensajes'}
+              />
+            ))
+          ) : (
+            <p className="text-center py-8 text-sm text-gray-400 italic">No tienes conversaciones recientes</p>
+          )}
         </div>
       </section>
 
@@ -124,14 +118,18 @@ export const DashboardMainPage = () => {
         </h3>
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-          {recommendations.map((recommendation) => (
-            <RecommendationCard
-              key={recommendation.title}
-              title={recommendation.title}
-              subtitle={recommendation.subtitle}
-              imageUrl={recommendation.imageUrl}
-            />
-          ))}
+          {recommendations.length > 0 ? (
+            recommendations.map((recommendation: any) => (
+              <RecommendationCard
+                key={recommendation.id || recommendation.title}
+                title={recommendation.title}
+                subtitle={recommendation.subtitle}
+                imageUrl={recommendation.imageUrl || manizalesBackground}
+              />
+            ))
+          ) : (
+            <p className="col-span-3 text-center py-8 text-sm text-gray-400 italic">No hay recomendaciones disponibles en este momento</p>
+          )}
         </div>
       </section>
 

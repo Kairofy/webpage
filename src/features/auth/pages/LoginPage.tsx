@@ -1,9 +1,23 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { AuthPageShell } from '../layouts/AuthLayout'
 import { LoginForm } from '../components/LoginForm'
+import { OtpVerificationForm } from '../components/OtpVerificationForm'
 
 export const LoginPage = () => {
   const navigate = useNavigate()
+  const [needsVerification, setNeedsVerification] = useState(false)
+
+  if (needsVerification) {
+    return (
+      <AuthPageShell titleId="verify-title" titleText="Verificación">
+        <OtpVerificationForm 
+          onSuccess={() => navigate('/dashboard')}
+          onBack={() => setNeedsVerification(false)}
+        />
+      </AuthPageShell>
+    )
+  }
 
   return (
     <AuthPageShell titleId="login-title" titleText="Iniciar sesion">
@@ -19,7 +33,8 @@ export const LoginPage = () => {
       </div>
       <LoginForm
         onSwitchToRegister={() => navigate('/register')}
-        onLoginSuccess={() => navigate('/chat')}
+        onLoginSuccess={() => navigate('/dashboard')}
+        onUnverified={() => setNeedsVerification(true)}
       />
     </AuthPageShell>
   )

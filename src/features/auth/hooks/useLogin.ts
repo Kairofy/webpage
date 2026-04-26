@@ -10,17 +10,17 @@ async function loginUser(data: LoginRequest): Promise<LoginResponse> {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(data),
-    // Importante para que el navegador guarde las cookies HTTPOnly
     credentials: 'include',
   });
 
-  const responseData = await response.json();
+  const isJson = response.headers.get('content-type')?.includes('application/json');
+  const responseData = isJson ? await response.json() : null;
 
   if (!response.ok) {
-    throw responseData as ApiError;
+    throw (responseData || { detail: 'Error en el inicio de sesión' }) as ApiError;
   }
 
-  return responseData as LoginResponse;
+  return (responseData || {}) as LoginResponse;
 }
 
 export function useLogin() {
@@ -29,10 +29,9 @@ export function useLogin() {
   return useMutation<LoginResponse, ApiError, LoginRequest>({
     mutationFn: loginUser,
     onSuccess: (data) => {
-      // Guardamos la info del usuario en el cache de React Query
-      queryClient.setQueryData(['user'], data.user);
-      // Opcional: Guardar una bandera en localStorage para saber si estamos logueados
-      // ya que no podemos leer las cookies HTTPOnly desde JS.
+      if (data.user) {
+        queryClient.setQueryData(['user'], data.user);
+      }
       localStorage.setItem('is_authenticated', 'true');
     },
   });

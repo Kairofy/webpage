@@ -10,11 +10,13 @@ import { useLogin } from '../hooks/useLogin'
 type LoginFormProps = {
   onSwitchToRegister: () => void
   onLoginSuccess: () => void
+  onUnverified?: () => void
 }
 
 export const LoginForm = ({
   onSwitchToRegister,
   onLoginSuccess,
+  onUnverified,
 }: LoginFormProps) => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -53,6 +55,11 @@ export const LoginForm = ({
     login.mutate({ email, password }, {
       onSuccess: () => {
         onLoginSuccess()
+      },
+      onError: (err) => {
+        if (err.status === 403 && onUnverified) {
+          onUnverified()
+        }
       }
     })
   }
@@ -61,6 +68,9 @@ export const LoginForm = ({
     if (!login.error) return null
     if (login.error.status === 401 || login.error.status === 404) {
       return 'Credenciales incorrectas'
+    }
+    if (login.error.status === 403) {
+      return 'Redirigiendo a verificación...'
     }
     return 'Ocurrió un error al iniciar sesión'
   }, [login.error])

@@ -33,12 +33,18 @@ const footerItems: NavItem[] = [
 const baseNavClass =
   'group flex items-center gap-4 rounded-xl px-4 py-3 text-sm transition-all'
 
+const handleLogout = (_e: React.MouseEvent) => {
+  localStorage.removeItem('is_authenticated')
+  // Navigation will be handled by the NavLink 'to' prop
+}
+
 const renderNavItem = (item: NavItem) => {
   return (
     <NavLink
       key={`${item.label}-${item.to}`}
       to={item.to}
       end={item.exact}
+      onClick={item.icon === 'logout' ? handleLogout : undefined}
       className={({ isActive }) =>
         `${baseNavClass} ${
           isActive && item.highlightOnActive !== false
@@ -52,7 +58,6 @@ const renderNavItem = (item: NavItem) => {
     </NavLink>
   )
 }
-
 export const DashboardSidebar = () => {
   return (
     <>

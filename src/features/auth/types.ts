@@ -8,6 +8,14 @@ export interface RegistrationResponse {
   message: string;
 }
 
+export interface VerifyOtpRequest {
+  otp: string;
+}
+
+export interface ResendOtpResponse {
+  message: string;
+}
+
 export interface LoginRequest {
   email: string;
   password: string;
