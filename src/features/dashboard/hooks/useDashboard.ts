@@ -2,29 +2,18 @@ import { useQuery } from '@tanstack/react-query';
 import type { DashboardSummary } from '../types';
 import type { ApiError } from '../../auth/types';
 
-const API_URL = import.meta.env.VITE_API_URL;
-
-async function fetchDashboard(): Promise<DashboardSummary> {
-  const response = await fetch(`${API_URL}/users/dashboard`, {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    credentials: 'include',
-  });
-
-  const responseData = await response.json();
-
-  if (!response.ok) {
-    throw responseData as ApiError;
-  }
-
-  return responseData as DashboardSummary;
+// Simulamos respuesta exitosa para el prototipo
+async function fetchDashboardMock(): Promise<DashboardSummary> {
+  await new Promise(r => setTimeout(r, 400));
+  return {
+    nickname: 'Viajero',
+    // ... otros campos si son necesarios para types.ts
+  } as DashboardSummary;
 }
 
 export function useDashboard() {
   return useQuery<DashboardSummary, ApiError>({
     queryKey: ['dashboard'],
-    queryFn: fetchDashboard,
+    queryFn: fetchDashboardMock,
   });
 }

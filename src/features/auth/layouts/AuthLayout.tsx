@@ -14,7 +14,7 @@ export const AuthPageShell = ({
   children,
 }: AuthPageShellProps) => {
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center gap-8 overflow-hidden px-5 py-8">
+    <main className="auth-layout relative flex min-h-screen flex-col items-center justify-center gap-8 overflow-hidden px-5 py-8">
       <div
         aria-hidden="true"
         className="absolute inset-0 scale-110 bg-cover bg-center bg-no-repeat blur-[2px]"

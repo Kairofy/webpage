@@ -75,14 +75,6 @@ export const PlansPage = () => {
           />
         ))}
       </div>
-
-      <button
-        type="button"
-        className="fixed bottom-24 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-dashboard-primary px-5 py-3 text-sm font-bold text-white shadow-2xl shadow-dashboard-primary/40 transition-all hover:scale-105 active:scale-95 sm:bottom-10 sm:right-10 sm:px-8 sm:py-4"
-      >
-        <span className="material-symbols-outlined">add</span>
-        <span>Nuevo Plan</span>
-      </button>
     </section>
   )
 }

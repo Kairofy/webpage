@@ -1,4 +1,4 @@
-import { useState, useMemo, type ChangeEvent } from 'react'
+import { useState, type ChangeEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { AUTH_PRIMARY_BUTTON_CLASS } from './authFormStyles'
 import { useVerifyOtp, useResendOtp } from '../hooks/useRegister'

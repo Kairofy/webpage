@@ -1,21 +1,20 @@
-import { Navigate, Outlet } from 'react-router';
+import { Outlet } from 'react-router';
 
+/**
+ * ProtectedRoute pasivo. 
+ * Confía en que las peticiones de datos internas fallarán con 401 
+ * si la cookie de sesión no es válida, disparando el redirect global en App.tsx.
+ */
 export const ProtectedRoute = () => {
-  const isAuthenticated = localStorage.getItem('is_authenticated') === 'true';
-
-  if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
-  }
-
   return <Outlet />;
 };
 
+/**
+ * PublicRoute.
+ * Nota: Sin localStorage o un endpoint 'me', no podemos saber si el usuario 
+ * está logueado de forma síncrona para redirigir fuera del login.
+ * Por ahora, permitimos ver el login siempre.
+ */
 export const PublicRoute = () => {
-  const isAuthenticated = localStorage.getItem('is_authenticated') === 'true';
-
-  if (isAuthenticated) {
-    return <Navigate to="/dashboard" replace />;
-  }
-
   return <Outlet />;
 };

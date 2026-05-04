@@ -12,7 +12,7 @@ export const LoginPage = () => {
     return (
       <AuthPageShell titleId="verify-title" titleText="Verificación">
         <OtpVerificationForm 
-          onSuccess={() => navigate('/dashboard')}
+          onSuccess={() => navigate('/chat')}
           onBack={() => setNeedsVerification(false)}
         />
       </AuthPageShell>
@@ -33,7 +33,7 @@ export const LoginPage = () => {
       </div>
       <LoginForm
         onSwitchToRegister={() => navigate('/register')}
-        onLoginSuccess={() => navigate('/dashboard')}
+        onLoginSuccess={() => navigate('/chat')}
         onUnverified={() => setNeedsVerification(true)}
       />
     </AuthPageShell>
