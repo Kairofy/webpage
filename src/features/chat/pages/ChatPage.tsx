@@ -1,12 +1,14 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useDashboard } from '../../dashboard/hooks/useDashboard'
+import { useCreateConversation } from '../../conversation/hooks/useConversations'
 import { ConversationEntryPoint } from '../../conversation/components/ConversationEntryPoint'
 
 export const ChatPage = () => {
   const navigate = useNavigate()
   const { data } = useDashboard()
   const [promptValue, setPromptValue] = useState('')
+  const createConversation = useCreateConversation()
 
   const phrases = useMemo(() => {
     const name = data?.nickname || 'Viajero'
@@ -15,13 +17,15 @@ export const ChatPage = () => {
 
   const handleCreateConversation = (content: string) => {
     const cleanPrompt = content.trim()
-    if (!cleanPrompt) return
+    if (!cleanPrompt || createConversation.isPending) return
 
-    setPromptValue('')
-    const conversationId = crypto.randomUUID()
-
-    navigate(`/chat/${conversationId}`, {
-      state: { initialMessage: cleanPrompt },
+    createConversation.mutate(cleanPrompt, {
+      onSuccess: (conversation) => {
+        setPromptValue('')
+        navigate(`/chat/${conversation.id}`, {
+          state: { initialMessage: cleanPrompt },
+        })
+      },
     })
   }
 
@@ -32,6 +36,7 @@ export const ChatPage = () => {
         promptValue={promptValue}
         onPromptChange={setPromptValue}
         onSubmit={handleCreateConversation}
+        isLoading={createConversation.isPending}
       />
     </section>
   )

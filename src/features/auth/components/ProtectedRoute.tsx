@@ -1,20 +1,22 @@
-import { Outlet } from 'react-router';
+import { useEffect } from 'react';
+import { Outlet, useNavigate } from 'react-router';
+import { useAuthCheck } from '../hooks/useAuthCheck';
 
-/**
- * ProtectedRoute pasivo. 
- * Confía en que las peticiones de datos internas fallarán con 401 
- * si la cookie de sesión no es válida, disparando el redirect global en App.tsx.
- */
 export const ProtectedRoute = () => {
+  const navigate = useNavigate();
+  const { isLoading, isError } = useAuthCheck();
+
+  useEffect(() => {
+    if (isError) {
+      navigate('/login', { replace: true });
+    }
+  }, [isError, navigate]);
+
+  if (isLoading || isError) return null;
+
   return <Outlet />;
 };
 
-/**
- * PublicRoute.
- * Nota: Sin localStorage o un endpoint 'me', no podemos saber si el usuario 
- * está logueado de forma síncrona para redirigir fuera del login.
- * Por ahora, permitimos ver el login siempre.
- */
 export const PublicRoute = () => {
   return <Outlet />;
 };

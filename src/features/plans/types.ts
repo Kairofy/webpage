@@ -1,6 +1,70 @@
 export type Coordinates = { lat: number; lng: number }
 export type MapBounds = { north: number; south: number; east: number; west: number }
 
+// ── API types (snake_case, matches BFF openapi) ──────────────────────────────
+
+export type PlanStopApi = {
+  stop_order: number
+  name: string
+  category: string
+  description?: string | null
+  estimated_price_cop?: number | null
+  arrival_time?: string | null
+  departure_time?: string | null
+  duration_minutes?: number | null
+  rating?: number | null
+  lat?: number | null
+  lng?: number | null
+  place_id?: string | null
+  address?: string | null
+  google_maps_url?: string | null
+  image_url?: string | null
+}
+
+export type PlanDayApi = {
+  day_number: number
+  total_budget_cop?: number | null
+  stops: PlanStopApi[]
+  budget_breakdown?: { category: string; stop_name?: string | null; amount_cop?: number | null }[]
+  route?: {
+    source?: string | null
+    distance_km?: number | null
+    duration_minutes?: number | null
+    encoded_polyline?: string | null
+    google_maps_url?: string | null
+    geojson?: {
+      type: 'LineString'
+      coordinates: [number, number][]
+    } | null
+  } | null}
+
+export type PlanContentDto = {
+  id: string
+  title: string
+  description?: string | null
+  duration_days: number
+  total_budget_cop?: number | null
+  budget_currency: string
+  party_size?: number | null
+  total_budget_group_cop?: number | null
+  map_center?: Coordinates | null
+  map_bounds?: MapBounds | null
+  days: PlanDayApi[]
+  is_persisted?: boolean
+}
+
+export type PlanCardApi = {
+  id: string
+  title: string
+  duration_days: number
+  budget_total: number
+  budget_currency: string
+  created_at: string
+  is_persisted?: boolean
+}
+
+// ── Legacy UI types (kept for backwards compat with PlanMap internals) ────────
+
 export type ExternalLinks = {
   googleMaps: string
   streetView: string
