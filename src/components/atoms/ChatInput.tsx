@@ -16,28 +16,37 @@ export const ChatInput: React.FC<ChatInputProps> = ({ onSend, disabled }) => {
   };
 
   return (
-    <div className="flex flex-col gap-2 p-4 border-t bg-white">
-      <textarea
-        className="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
-        placeholder="Escribe tu respuesta..."
-        rows={3}
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        disabled={disabled}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault();
-            handleSend();
-          }
-        }}
-      />
-      <button
-        className="self-end px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:opacity-50 transition-colors"
-        onClick={handleSend}
-        disabled={disabled || !text.trim()}
-      >
-        Enviar
-      </button>
+    <div className="px-4 py-6 bg-transparent">
+      <div className="relative flex items-end gap-2 px-4 py-2.5 bg-dashboard-surface-alt/50 rounded-2xl focus-within:bg-dashboard-surface-alt/80 transition-all">
+        <textarea
+          className="flex-1 bg-transparent border-none focus:ring-0 p-1 text-sm font-body text-dashboard-text-main placeholder:text-dashboard-text-main/30 resize-none min-h-[24px] max-h-[200px] leading-relaxed"
+          placeholder="Pregúntame lo que sea..."
+          rows={1}
+          value={text}
+          onChange={(e) => {
+            setText(e.target.value);
+            e.target.style.height = 'auto';
+            e.target.style.height = `${e.target.scrollHeight}px`;
+          }}
+          disabled={disabled}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+              e.preventDefault();
+              handleSend();
+            }
+          }}
+        />
+        <button
+          className="p-1.5 mb-0.5 bg-dashboard-primary text-white rounded-full hover:bg-dashboard-primary/90 disabled:bg-dashboard-text-main/5 disabled:text-dashboard-text-main/20 transition-all flex items-center justify-center shrink-0"
+          onClick={handleSend}
+          disabled={disabled || !text.trim()}
+          title="Enviar"
+        >
+          <span className="material-symbols-outlined text-[18px] font-bold leading-none">
+            arrow_upward
+          </span>
+        </button>
+      </div>
     </div>
   );
 };

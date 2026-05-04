@@ -1,69 +1,133 @@
 import React from 'react'
-import type { Message, AgentResponse, PlanResponse } from '../types'
-import type { Plan } from '../../plans/types'
+import type { Message, AgentResponse, PlanResponse, ClarificationResponse, ChatResponse } from '../types'
+import type { PlanContentDto } from '../../plans/types'
 import { PlanCard } from '../../plans/components/PlanCard'
+import { persistPlan } from '../../plans/api'
 
 interface MessageBubbleProps {
   message: Message
-  onSelectPlan: (plan: Plan) => void
+  onSelectPlan: (plan: PlanContentDto) => void
 }
 
-export const MessageBubble: React.FC<MessageBubbleProps> = ({
-  message,
-  onSelectPlan,
-}) => {
+const AssistantText = ({ children }: { children: React.ReactNode }) => (
+  <div className="font-body text-sm leading-relaxed text-dashboard-text-main/90">{children}</div>
+)
+
+export const MessageBubble: React.FC<MessageBubbleProps> = ({ message, onSelectPlan }) => {
   const isUser = message.role === 'user'
 
-  const renderContent = () => {
+  const handlePersistPlan = async (planId: string) => {
+    await persistPlan(planId)
+  }
+
+  const renderAssistantContent = () => {
     if (typeof message.content === 'string') {
-      return <p className="whitespace-pre-wrap font-display text-sm font-light leading-relaxed">{message.content}</p>
+      return (
+        <AssistantText>
+          <p className="whitespace-pre-wrap">{message.content}</p>
+        </AssistantText>
+      )
     }
 
     const response = message.content as AgentResponse
 
-    return (
-      <div className="space-y-4">
-        <p className="whitespace-pre-wrap font-display text-sm font-light leading-relaxed">{response.content}</p>
+    if (response.type === 'clarification') {
+      const clarification = response as ClarificationResponse
+      return (
+        <AssistantText>
+          <div className="space-y-3">
+            {clarification.questions.map((q, i) => (
+              <p key={i} className="whitespace-pre-wrap">{q.question}</p>
+            ))}
+          </div>
+        </AssistantText>
+      )
+    }
 
-        {response.type === 'plan' && (
+    if (response.type === 'chat') {
+      const chat = response as ChatResponse
+      return (
+        <AssistantText>
+          <p className="whitespace-pre-wrap">{chat.content}</p>
+        </AssistantText>
+      )
+    }
+
+    if (response.type === 'plan') {
+      const planResp = response as PlanResponse
+      const plan = planResp.plan
+      const firstStopImage = plan.days[0]?.stops.find((s) => s.image_url)?.image_url ?? ''
+      const budgetDisplay = plan.total_budget_cop
+        ? `${plan.budget_currency} ${plan.total_budget_cop.toLocaleString('es-CO')}`
+        : plan.budget_currency
+
+      const googleMapsUrl = plan.days.find((d) => d.route?.google_maps_url)?.route?.google_maps_url
+
+      return (
+        <div className="space-y-3">
+          <AssistantText>
+            <p className="whitespace-pre-wrap">{planResp.content}</p>
+          </AssistantText>
           <div
-            className="mt-4 cursor-pointer rounded-xl transition-all hover:ring-2 hover:ring-dashboard-primary/40"
-            onClick={() => onSelectPlan((response as PlanResponse).plan)}
+            className="cursor-pointer transition-all"
+            onClick={() => onSelectPlan(plan)}
           >
             <PlanCard
-              title={(response as PlanResponse).plan.title}
-              dateRange={`Día 1 - Día ${(response as PlanResponse).plan.duration.days}`}
+              id={plan.id}
+              title={plan.title}
+              dateRange={`${plan.duration_days} día${plan.duration_days !== 1 ? 's' : ''}`}
               amountLabel="Presupuesto"
-              amount={`${(response as PlanResponse).plan.budget.currency} ${(response as PlanResponse).plan.budget.total.toLocaleString()}`}
-              imageUrl={(response as PlanResponse).plan.stops[0].imageUrl}
+              amount={budgetDisplay}
+              imageUrl={firstStopImage}
               status="Por Hacer"
-              rating={4.5}
+              rating={0}
+              variant="conversation"
+              isPersisted={plan.is_persisted || planResp.is_persisted}
+              onPersist={handlePersistPlan}
             />
           </div>
-        )}
+          {googleMapsUrl && (
+            <a
+              href={googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/maps ml-1 inline-flex items-center gap-1.5 py-1 transition-transform hover:-translate-y-0.5 active:scale-95"
+            >
+              <span className="material-symbols-outlined text-[16px] text-[#4285F4]">
+                location_on
+              </span>
+              <span className="bg-gradient-to-r from-[#4285F4] via-[#EA4335] via-[#FBBC05] to-[#34A853] bg-clip-text text-[11px] font-bold text-transparent opacity-80 group-hover/maps:opacity-100 transition-opacity">
+                Ver en Google Maps
+              </span>
+            </a>
+          )}
+        </div>
+      )
+    }
+
+    return null
+  }
+
+  if (isUser) {
+    return (
+      <div className="flex justify-end">
+        <div className="max-w-[85%] rounded-2xl bg-dashboard-surface-alt/60 px-4 py-2.5 font-body text-sm leading-relaxed text-dashboard-text-main">
+          <p className="whitespace-pre-wrap">
+            {typeof message.content === 'string' ? message.content : ''}
+          </p>
+        </div>
       </div>
     )
   }
 
   return (
-    <div className={`mb-6 flex w-full ${isUser ? 'justify-start' : 'justify-end'}`}>
-      <div
-        className={`max-w-[85%] rounded-xl px-5 py-4 transition-all duration-300 ${
-          isUser
-            ? 'border border-dashboard-outline/10 bg-dashboard-surface-alt/30 text-dashboard-text-main'
-            : 'border border-dashboard-outline/15 bg-dashboard-surface/40 text-dashboard-text-main shadow-sm backdrop-blur-sm'
-        }`}
-      >
-        <div className="flex items-center gap-2 mb-2">
-          <span className={`text-[10px] font-bold uppercase tracking-widest ${isUser ? 'text-dashboard-primary' : 'text-dashboard-secondary'}`}>
-            {isUser ? 'Tú' : 'Agente'}
-          </span>
-          <span className="text-[9px] text-dashboard-text-main/40">
-            {new Date(message.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-          </span>
-        </div>
-        {renderContent()}
+    <div className="flex gap-4">
+      <div className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-dashboard-primary/10">
+        <span className="material-symbols-outlined text-[14px] text-dashboard-primary/80">
+          auto_awesome
+        </span>
       </div>
+      <div className="flex-1 min-w-0">{renderAssistantContent()}</div>
     </div>
   )
 }

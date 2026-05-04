@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { NavLink, useNavigate } from 'react-router'
+import { NavLink, useNavigate, Link } from 'react-router'
 import { useLogout } from '../../auth/hooks/useLogin'
 import { useDashboard } from '../hooks/useDashboard'
 import { useSidebarTouch } from '../../../hooks/useSidebarTouch'
 import { useSidebarResize } from '../../../hooks/useSidebarResize'
+import { useRecentConversations } from '../../conversation/hooks/useConversations'
 
 type NavItem = {
   label: string
@@ -39,8 +40,9 @@ export const DashboardSidebar = ({ isMobileOpen, onMobileClose }: SidebarProps) 
   const logout = useLogout()
   const { data } = useDashboard()
   const navigate = useNavigate()
+  const { data: recentsData, isLoading: recentsLoading } = useRecentConversations(5)
   const { touchOffset, handleTouchStart, handleTouchMove, handleTouchEnd } = useSidebarTouch({
-    onClose: onMobileClose
+    onClose: onMobileClose,
   })
 
   useSidebarResize({ isMobileOpen, isExpanded })
@@ -61,7 +63,7 @@ export const DashboardSidebar = ({ isMobileOpen, onMobileClose }: SidebarProps) 
 
   const renderNavItem = (item: NavItem, isSubItem = false) => {
     const isLogout = item.icon === 'logout'
-    
+
     return (
       <NavLink
         key={`${item.label}-${item.to}`}
@@ -78,7 +80,7 @@ export const DashboardSidebar = ({ isMobileOpen, onMobileClose }: SidebarProps) 
             isActive && item.highlightOnActive !== false
               ? 'bg-dashboard-primary/10 font-bold text-dashboard-primary'
               : 'text-dashboard-text-main/70 hover:bg-dashboard-outline/20 hover:text-dashboard-text-main'
-          } ${isLogout ? 'text-red-500 hover:bg-red-50 hover:text-red-600' : ''} 
+          } ${isLogout ? 'text-red-500 hover:bg-red-50 hover:text-red-600' : ''}
           ${isSubItem ? 'py-2 opacity-80' : ''}`
         }
       >
@@ -88,20 +90,22 @@ export const DashboardSidebar = ({ isMobileOpen, onMobileClose }: SidebarProps) 
     )
   }
 
+  const recentConversations = recentsData?.data ?? []
+
   return (
     <>
-      <div 
+      <div
         className={`fixed inset-0 z-40 bg-black/40 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${isMobileOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
         onClick={onMobileClose}
       />
 
-      <aside 
+      <aside
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
-        style={{ 
+        style={{
           width: isMobileOpen ? (window.innerWidth >= 1024 ? '256px' : '85%') : '0',
-          transform: isMobileOpen ? `translateX(${touchOffset}px)` : 'translateX(-100%)'
+          transform: isMobileOpen ? `translateX(${touchOffset}px)` : 'translateX(-100%)',
         }}
         className={`fixed inset-y-0 left-0 z-50 flex flex-col border-r border-dashboard-outline/15 bg-dashboard-background/95 py-8 shadow-[0_12px_40px_rgba(29,27,26,0.06)] backdrop-blur-md transition-all duration-300 ease-in-out overflow-hidden
           ${isMobileOpen ? 'px-6' : 'lg:px-6'}`}
@@ -110,44 +114,96 @@ export const DashboardSidebar = ({ isMobileOpen, onMobileClose }: SidebarProps) 
           <h1 className="font-display text-2xl italic leading-none text-dashboard-primary">
             Kairofy
           </h1>
-          
-          <button 
+
+          <button
             onClick={onMobileClose}
             className="grid size-8 place-items-center rounded-full bg-dashboard-outline/10 text-dashboard-text-main/50 hover:bg-dashboard-outline/20 transition-colors"
           >
-            <span className="material-symbols-outlined text-lg">
-              close
-            </span>
+            <span className="material-symbols-outlined text-lg">close</span>
           </button>
         </div>
 
-        <nav className="flex-1 space-y-1">
+        <nav className="flex-1 space-y-1 overflow-y-auto overflow-x-hidden custom-scrollbar">
           {mainNavItems.map((item) => renderNavItem(item))}
+
+          {/* Recientes section */}
+          <div className="pt-4">
+            <div className="flex items-center justify-between px-4 pb-2">
+              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-dashboard-text-main/35">
+                Recientes
+              </span>
+              <Link
+                to="/chat"
+                onClick={() => window.innerWidth < 1024 && onMobileClose?.()}
+                className="text-[10px] text-dashboard-text-main/40 hover:text-dashboard-primary transition-colors"
+              >
+                Ver todas
+              </Link>
+            </div>
+
+            <div className="space-y-0.5">
+              {recentsLoading ? (
+                <>
+                  {Array.from({ length: 4 }).map((_, i) => (
+                    <div
+                      key={i}
+                      className="mx-2 h-8 animate-pulse rounded-lg bg-dashboard-outline/10"
+                    />
+                  ))}
+                </>
+              ) : recentConversations.length === 0 ? (
+                <p className="px-4 py-2 text-xs text-dashboard-text-main/30 italic">
+                  Sin conversaciones aún
+                </p>
+              ) : (
+                recentConversations.map((conv) => (
+                  <NavLink
+                    key={conv.id}
+                    to={`/chat/${conv.id}`}
+                    onClick={() => window.innerWidth < 1024 && onMobileClose?.()}
+                    className={({ isActive }) =>
+                      `flex items-center gap-3 rounded-lg px-4 py-2 text-xs transition-all ${
+                        isActive
+                          ? 'bg-dashboard-primary/10 text-dashboard-primary font-medium'
+                          : 'text-dashboard-text-main/70 hover:bg-dashboard-outline/15 hover:text-dashboard-text-main'
+                      }`
+                    }
+                  >
+                    <span className="truncate leading-tight">{conv.title}</span>
+                  </NavLink>
+                ))
+              )}
+            </div>
+          </div>
         </nav>
 
         <div className="mt-auto space-y-2">
           <div className="flex flex-col-reverse space-y-reverse space-y-1">
-            <button 
+            <button
               onClick={handleProfileClick}
               className="group flex w-full items-center gap-4 rounded-xl px-4 py-3 text-sm text-dashboard-text-main/70 transition-all hover:bg-dashboard-outline/20 hover:text-dashboard-text-main"
             >
               {data?.avatarUrl ? (
-                <img 
-                  src={data.avatarUrl} 
-                  alt={data.nickname} 
+                <img
+                  src={data.avatarUrl}
+                  alt={data.nickname}
                   className="h-6 w-6 shrink-0 rounded-full object-cover grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all"
                 />
               ) : (
-                <span className="material-symbols-outlined text-[1.2rem] shrink-0">account_circle</span>
+                <span className="material-symbols-outlined text-[1.2rem] shrink-0">
+                  account_circle
+                </span>
               )}
               <span className="truncate font-medium flex-1 text-left">
                 {data?.nickname || 'Cargando...'}
               </span>
-              <span className={`material-symbols-outlined text-sm transition-transform lg:block hidden ${isUserMenuOpen ? 'rotate-180' : ''}`}>
+              <span
+                className={`material-symbols-outlined text-sm transition-transform lg:block hidden ${isUserMenuOpen ? 'rotate-180' : ''}`}
+              >
                 expand_more
               </span>
             </button>
-            
+
             {isUserMenuOpen && (
               <div className="space-y-1 pl-4 animate-in fade-in slide-in-from-bottom-1 duration-200 lg:block hidden">
                 {userSubItems.map((item) => renderNavItem(item, true))}
