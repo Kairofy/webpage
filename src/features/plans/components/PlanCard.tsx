@@ -21,11 +21,9 @@ const buildStars = (rating: number) => {
     if (index + 1 <= rating) {
       return 'star'
     }
-
     if (index < rating) {
       return 'star_half'
     }
-
     return 'star'
   })
 }

@@ -181,14 +181,6 @@ export const RecommendationsPage = () => {
           </button>
         </div>
       </section>
-
-      <button
-        type="button"
-        className="fixed bottom-24 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-dashboard-primary text-white shadow-[0_12px_40px_rgba(184,0,73,0.3)] transition-transform hover:scale-110 sm:bottom-10 sm:right-10 sm:h-16 sm:w-16"
-        aria-label="Mapa de recomendaciones"
-      >
-        <span className="material-symbols-outlined text-3xl">map</span>
-      </button>
     </section>
   )
 }

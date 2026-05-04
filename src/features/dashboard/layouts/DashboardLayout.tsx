@@ -1,28 +1,40 @@
+import { useState } from 'react'
 import { Outlet } from 'react-router'
 import { DashboardSidebar } from '../components/DashboardSidebar'
 import { DashboardTopBar } from '../components/DashboardTopBar'
 
 export const DashboardLayout = () => {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+
   return (
-    <div className="relative min-h-screen overflow-hidden bg-dashboard-background pb-24 text-dashboard-text-main lg:pb-0">
+    <div className="relative min-h-screen overflow-x-hidden bg-dashboard-background pb-10 text-dashboard-text-main lg:pb-0">
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 opacity-40">
         <div className="absolute inset-0 bg-gradient-to-tr from-dashboard-primary/10 via-transparent to-dashboard-secondary/8" />
       </div>
 
-      <div aria-hidden="true" className="pointer-events-none fixed right-0 top-0 z-0 h-32 w-32 opacity-10">
-        <div className="h-full w-full border-r-[40px] border-t-[40px] border-dashboard-primary" />
-      </div>
+      {/* Floating Sandwich Toggle for PC & Mobile */}
+      <button 
+        onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+        className={`fixed top-4 z-[60] grid size-12 place-items-center rounded-2xl bg-dashboard-surface/80 text-dashboard-text-main shadow-lg backdrop-blur-md border border-dashboard-outline/10 hover:bg-dashboard-outline/20 transition-all duration-300 ease-in-out ${isSidebarOpen ? 'left-[calc(85%+1rem)] lg:left-[272px] lg:opacity-0 lg:pointer-events-none opacity-0 pointer-events-none' : 'left-4 opacity-100'}`}
+      >
+        <span className="material-symbols-outlined text-2xl">
+          menu
+        </span>
+      </button>
 
-      <div aria-hidden="true" className="pointer-events-none fixed bottom-0 left-0 z-0 h-32 w-32 opacity-10 lg:left-64">
-        <div className="h-full w-full border-b-[40px] border-l-[40px] border-dashboard-secondary" />
-      </div>
+      <DashboardSidebar 
+        isMobileOpen={isSidebarOpen} 
+        onMobileClose={() => setIsSidebarOpen(false)} 
+      />
 
-      <DashboardSidebar />
-
-      <main className="relative z-10 min-h-screen lg:ml-64">
-        <DashboardTopBar />
-        <div className="px-4 pb-10 pt-4 sm:px-8 lg:px-12">
-          <Outlet />
+      <main 
+        className="relative z-10 min-h-screen transition-all duration-300 ease-in-out lg:pl-[var(--sidebar-width,0px)]"
+      >
+        <div className="mx-auto flex min-h-screen w-full max-w-7xl flex-col">
+           <DashboardTopBar />
+           <div className="flex-1 px-4 pb-10 pt-4 sm:px-8 lg:px-12">
+             <Outlet />
+           </div>
         </div>
       </main>
     </div>
