@@ -25,6 +25,8 @@ The dev server listens on port `5173`. Make sure the BFF CORS allowlist includes
 bun run dev      # Vite dev server
 bun run build    # TypeScript build + production bundle
 bun run lint     # ESLint
+bun run test          # Vitest test suite
+bun run test:watch    # Vitest watch mode
 bun run preview  # Preview the production build
 ```
 
