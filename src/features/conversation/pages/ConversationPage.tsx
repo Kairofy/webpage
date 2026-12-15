@@ -5,11 +5,11 @@ import { conversationsService } from '../services/conversations.binding'
 import type { Message } from '../dto/message.dto'
 import type { AgentResponse, ClarificationResponse, ChatResponse } from '../dto/agent-response.dto'
 import type { PlanContentDto } from '../../plans/types'
-import { MessageBubble } from '../components/MessageBubble'
+import { MessageBubble } from '../components/organisms/MessageBubble'
 import { LoadingDots } from '@/shared/components/atoms/LoadingDots'
 
 const PlanMap = lazy(() =>
-  import('../../plans/components/PlanMap').then((module) => ({ default: module.PlanMap })),
+  import('../../plans/components/organisms/PlanMap').then((module) => ({ default: module.PlanMap })),
 )
 
 type ConversationLocationState = {

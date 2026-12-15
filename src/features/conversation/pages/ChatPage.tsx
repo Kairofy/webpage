@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { useDashboard } from '../../dashboard/hooks/useDashboard'
-import { useCreateConversation } from '../../conversation/hooks/useConversations'
-import { ConversationEntryPoint } from '../../conversation/components/ConversationEntryPoint'
+import { useCreateConversation } from '../hooks/useConversations'
+import { ConversationEntryPoint } from '../components/organisms/ConversationEntryPoint'
 
 export const ChatPage = () => {
   const navigate = useNavigate()

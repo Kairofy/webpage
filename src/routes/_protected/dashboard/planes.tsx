@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { PlansPageSkeleton } from '../../../features/plans/components/PlansPageSkeleton'
+import { PlansPageSkeleton } from '../../../features/plans/components/organisms/PlansPageSkeleton'
 import {
   plansGetAllQuery,
   plansPageParams,

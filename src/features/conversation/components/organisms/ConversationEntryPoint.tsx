@@ -1,5 +1,5 @@
 import TypewriterHeading from '@/shared/components/molecules/TypewriterHeading'
-import { QuickPromptButton } from './QuickPromptButton'
+import { QuickPromptButton } from '../molecules/QuickPromptButton'
 import { useIsMobile } from '@/shared/hooks/useMediaQuery'
 
 type ConversationEntryPointProps = {

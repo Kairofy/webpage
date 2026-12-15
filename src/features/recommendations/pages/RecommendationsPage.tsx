@@ -1,6 +1,6 @@
 import manizalesBackground from '@/shared/assets/manizales_background.jpg'
-import { RecommendationSpotCard } from '../components/RecommendationSpotCard'
-import { TopRouteCard } from '../components/TopRouteCard'
+import { RecommendationSpotCard } from '../components/molecules/RecommendationSpotCard'
+import { TopRouteCard } from '../components/molecules/TopRouteCard'
 
 const topRoutes = {
   featured: {

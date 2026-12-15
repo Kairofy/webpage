@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Map, { Source, Layer, Marker, NavigationControl, Popup } from 'react-map-gl/maplibre';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import type { PlanContentDto, PlanStopApi } from '../types';
+import type { PlanContentDto, PlanStopApi } from '../../types';
 import type { MapRef } from 'react-map-gl/maplibre';
-import { getStopsAsLineString } from '../utils';
+import { getStopsAsLineString } from '../../utils';
 import useDarkMode from '@/shared/hooks/useDarkMode';
 
 interface PlanMapProps {
