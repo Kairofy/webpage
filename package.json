@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "prepare": "husky"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.2",
@@ -34,12 +35,17 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.4.0",
+    "husky": "^9.1.7",
     "jsdom": "^31.3.0",
+    "lint-staged": "^17.7.0",
     "msw": "^3.0.10",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.57.0",
     "vite": "^8.0.1",
     "vitest": "^5.1.2"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": "bunx eslint"
   },
   "overrides": {
     "brace-expansion@<1.1.13": ">=1.1.13",
