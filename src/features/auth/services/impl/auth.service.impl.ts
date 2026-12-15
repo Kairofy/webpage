@@ -12,8 +12,9 @@ export class AuthServiceImpl implements AuthService {
     return apiClient.get<AuthSession>(`${BASE}/me`)
   }
 
-  login(data: LoginRequest): Promise<LoginResponse> {
-    return apiClient.post<LoginResponse>(`${BASE}/login`, data)
+  async login(data: LoginRequest): Promise<LoginResponse> {
+    const response = await apiClient.post<LoginResponse | undefined>(`${BASE}/login`, data)
+    return response ?? {}
   }
 
   logout(): Promise<void> {

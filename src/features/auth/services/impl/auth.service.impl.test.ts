@@ -28,6 +28,14 @@ describe("AuthServiceImpl", () => {
     expect(post).toHaveBeenCalledWith("/auth/login", payload)
   })
 
+  it("normalizes an empty login response to an empty object", async () => {
+    vi.spyOn(apiClient, "post").mockResolvedValueOnce(undefined)
+
+    await expect(
+      service.login({ email: "user@example.com", password: "secret" }),
+    ).resolves.toEqual({})
+  })
+
   it("logs out", async () => {
     const post = vi.spyOn(apiClient, "post").mockResolvedValueOnce(undefined)
 

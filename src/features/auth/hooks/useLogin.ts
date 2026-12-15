@@ -10,7 +10,7 @@ export function useLogin() {
   return useMutation<LoginResponse, ApiError, LoginRequest>({
     mutationFn: (data) => authService.login(data),
     onSuccess: (data) => {
-      if (data.user) {
+      if (data?.user) {
         queryClient.setQueryData(['dashboard'], {
           nickname: data.user.nickname,
           avatarUrl: data.user.avatar_url,
