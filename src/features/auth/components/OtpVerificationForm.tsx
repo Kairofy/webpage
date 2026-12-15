@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent } from 'react'
-import { useNavigate } from 'react-router'
+import { useNavigate } from '@tanstack/react-router'
 import { AUTH_PRIMARY_BUTTON_CLASS } from './authFormStyles'
 import { useVerifyOtp, useResendOtp } from '../hooks/useRegister'
 
@@ -42,7 +42,7 @@ export const OtpVerificationForm = ({ onSuccess, onBack }: OtpVerificationFormPr
       onSuccess: () => {
         localStorage.setItem('is_authenticated', 'true')
         if (onSuccess) onSuccess()
-        else navigate('/dashboard')
+        else void navigate({ to: '/dashboard' })
       }
     })
   }

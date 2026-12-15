@@ -1,6 +1,6 @@
 # Kairofy Frontend
 
-Frontend web application for Kairofy, built with React, TypeScript, Vite, Tailwind CSS, TanStack Query, and React Router (being migrated incrementally to TanStack Start in SPA mode).
+Frontend web application for Kairofy, built with React, TypeScript, Vite, Tailwind CSS, TanStack Query, and TanStack Start (SPA mode) with file-based TanStack Router.
 
 ## Requirements
 
@@ -22,12 +22,13 @@ The dev server listens on port `5173`. Make sure the BFF CORS allowlist includes
 ## Scripts
 
 ```sh
-bun run dev      # Vite dev server
-bun run build    # TypeScript build + production bundle
-bun run lint     # ESLint
+bun run dev          # TanStack Start dev server (SPA mode)
+bun run build        # TanStack Start production build
+bun run typecheck    # TypeScript typecheck
+bun run lint         # ESLint
 bun run test          # Vitest test suite
 bun run test:watch    # Vitest watch mode
-bun run preview  # Preview the production build
+bun run preview      # Preview the production build
 ```
 
 ## Environment

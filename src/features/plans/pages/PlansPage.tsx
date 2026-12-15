@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router'
+import { useNavigate } from '@tanstack/react-router'
 import { usePlans } from '../hooks/usePlans'
 import type { PlanCardApi } from '../types'
 import manizalesBackground from '../../../assets/manizales_background.jpg'
@@ -41,7 +41,7 @@ const EmptyState = () => {
         </p>
       </div>
       <button
-        onClick={() => navigate('/chat')}
+        onClick={() => void navigate({ to: '/chat' })}
         className="inline-flex items-center gap-2 rounded-full bg-dashboard-primary px-6 py-3 text-sm font-medium text-white shadow-lg shadow-dashboard-primary/20 transition-all hover:-translate-y-0.5 hover:shadow-xl"
       >
         <span className="material-symbols-outlined text-base">forum</span>

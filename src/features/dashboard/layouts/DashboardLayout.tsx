@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Outlet } from 'react-router'
+import { Outlet } from '@tanstack/react-router'
 import { DashboardSidebar } from '../components/DashboardSidebar'
 import { DashboardTopBar } from '../components/DashboardTopBar'
 

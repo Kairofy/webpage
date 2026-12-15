@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { NavLink, useNavigate, Link } from 'react-router'
+import { useNavigate, Link } from '@tanstack/react-router'
 import { useLogout } from '../../auth/hooks/useLogin'
 import { useDashboard } from '../hooks/useDashboard'
 import { useSidebarTouch } from '../../../hooks/useSidebarTouch'
@@ -54,7 +54,7 @@ export const DashboardSidebar = ({ isMobileOpen, onMobileClose }: SidebarProps) 
 
   const handleProfileClick = () => {
     if (window.innerWidth < 1024) {
-      navigate('/dashboard/ajustes')
+      void navigate({ to: '/dashboard/ajustes' })
       onMobileClose?.()
     } else {
       setIsUserMenuOpen(!isUserMenuOpen)
@@ -65,28 +65,34 @@ export const DashboardSidebar = ({ isMobileOpen, onMobileClose }: SidebarProps) 
     const isLogout = item.icon === 'logout'
 
     return (
-      <NavLink
+      <Link
         key={`${item.label}-${item.to}`}
         to={item.to}
-        end={item.exact}
+        activeOptions={{ exact: item.exact }}
+        activeProps={{
+          className:
+            !isLogout && item.highlightOnActive !== false
+              ? 'bg-dashboard-primary/10 font-bold text-dashboard-primary'
+              : '',
+        }}
+        inactiveProps={{
+          className: !isLogout
+            ? 'text-dashboard-text-main/70 hover:bg-dashboard-outline/20 hover:text-dashboard-text-main'
+            : '',
+        }}
         onClick={(e) => {
           if (isLogout) handleLogout(e)
           if (window.innerWidth < 1024) {
             onMobileClose?.()
           }
         }}
-        className={({ isActive }) =>
-          `${baseNavClass} ${
-            isActive && item.highlightOnActive !== false
-              ? 'bg-dashboard-primary/10 font-bold text-dashboard-primary'
-              : 'text-dashboard-text-main/70 hover:bg-dashboard-outline/20 hover:text-dashboard-text-main'
-          } ${isLogout ? 'text-red-500 hover:bg-red-50 hover:text-red-600' : ''}
-          ${isSubItem ? 'py-2 opacity-80' : ''}`
-        }
+        className={`${baseNavClass} ${
+          isLogout ? 'text-red-500 hover:bg-red-50 hover:text-red-600' : ''
+        } ${isSubItem ? 'py-2 opacity-80' : ''}`}
       >
         <span className="material-symbols-outlined text-[1.2rem] shrink-0">{item.icon}</span>
         <span className="truncate">{item.label}</span>
-      </NavLink>
+      </Link>
     )
   }
 
@@ -157,20 +163,22 @@ export const DashboardSidebar = ({ isMobileOpen, onMobileClose }: SidebarProps) 
                 </p>
               ) : (
                 recentConversations.map((conv) => (
-                  <NavLink
+                  <Link
                     key={conv.id}
-                    to={`/chat/${conv.id}`}
+                    to="/chat/$id"
+                    params={{ id: conv.id }}
                     onClick={() => window.innerWidth < 1024 && onMobileClose?.()}
-                    className={({ isActive }) =>
-                      `flex items-center gap-3 rounded-lg px-4 py-2 text-xs transition-all ${
-                        isActive
-                          ? 'bg-dashboard-primary/10 text-dashboard-primary font-medium'
-                          : 'text-dashboard-text-main/70 hover:bg-dashboard-outline/15 hover:text-dashboard-text-main'
-                      }`
-                    }
+                    className="flex items-center gap-3 rounded-lg px-4 py-2 text-xs transition-all"
+                    activeProps={{
+                      className: 'bg-dashboard-primary/10 text-dashboard-primary font-medium',
+                    }}
+                    inactiveProps={{
+                      className:
+                        'text-dashboard-text-main/70 hover:bg-dashboard-outline/15 hover:text-dashboard-text-main',
+                    }}
                   >
                     <span className="truncate leading-tight">{conv.title}</span>
-                  </NavLink>
+                  </Link>
                 ))
               )}
             </div>

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { useNavigate } from 'react-router'
+import { useNavigate } from '@tanstack/react-router'
 import { useDashboard } from '../../dashboard/hooks/useDashboard'
 import { useCreateConversation } from '../../conversation/hooks/useConversations'
 import { ConversationEntryPoint } from '../../conversation/components/ConversationEntryPoint'
@@ -22,7 +22,9 @@ export const ChatPage = () => {
     createConversation.mutate(cleanPrompt, {
       onSuccess: (conversation) => {
         setPromptValue('')
-        navigate(`/chat/${conversation.id}`, {
+        void navigate({
+          to: '/chat/$id',
+          params: { id: conversation.id },
           state: { initialMessage: cleanPrompt },
         })
       },

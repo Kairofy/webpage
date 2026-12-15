@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router'
+import { useNavigate } from '@tanstack/react-router'
 import { AuthPageShell } from '../layouts/AuthLayout'
 import { LoginForm } from '../components/LoginForm'
 import { OtpVerificationForm } from '../components/OtpVerificationForm'
@@ -12,7 +12,7 @@ export const LoginPage = () => {
     return (
       <AuthPageShell titleId="verify-title" titleText="Verificación">
         <OtpVerificationForm 
-          onSuccess={() => navigate('/chat')}
+          onSuccess={() => void navigate({ to: '/chat' })}
           onBack={() => setNeedsVerification(false)}
         />
       </AuthPageShell>
@@ -32,8 +32,8 @@ export const LoginPage = () => {
         </p>
       </div>
       <LoginForm
-        onSwitchToRegister={() => navigate('/register')}
-        onLoginSuccess={() => navigate('/chat')}
+        onSwitchToRegister={() => void navigate({ to: '/register' })}
+        onLoginSuccess={() => void navigate({ to: '/chat' })}
         onUnverified={() => setNeedsVerification(true)}
       />
     </AuthPageShell>
