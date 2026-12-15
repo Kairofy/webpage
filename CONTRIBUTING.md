@@ -44,13 +44,21 @@ bun run dev
 
 Configure `VITE_API_URL` in `.env` to point at the local BFF (see `.env.example`). The dev server runs on port `5173`; configure the BFF CORS allowlist accordingly.
 
+## Local CI (git hooks)
+
+Husky hooks are installed on `bun install` via the `prepare` script (or run `bun run prepare` manually):
+
+- `pre-commit`: `bunx lint-staged`, which runs ESLint on staged `*.{ts,tsx}` files.
+- `pre-push`: `bun run lint`, `bun run test`, and `bun run build`.
+
+Use `--no-verify` only in emergencies.
+
 ## Verification
 
-Run the checks available at the current stage:
+Run the same checks as CI:
 
 ```sh
 bun run lint
+bun run test
 bun run build
 ```
-
-The test runner is added in U0.3; once present, run `bun test` as part of every PR.

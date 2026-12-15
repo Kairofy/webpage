@@ -93,12 +93,23 @@ export const ConversationPage = () => {
   useEffect(() => {
     if (!id) return
     const state = location.state as ConversationLocationState | null
-    if (!state?.initialMessage) {
+    if (state?.initialMessage) return
+
+    let active = true
+    void (async () => {
       setIsLoading(true)
-      loadMessages(id)
-        .then((msgs) => setMessages(msgs))
-        .catch(console.error)
-        .finally(() => setIsLoading(false))
+      try {
+        const msgs = await loadMessages(id)
+        if (active) setMessages(msgs)
+      } catch (error) {
+        console.error(error)
+      } finally {
+        if (active) setIsLoading(false)
+      }
+    })()
+
+    return () => {
+      active = false
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id])
