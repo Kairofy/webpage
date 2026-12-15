@@ -1,5 +1,6 @@
 import React from 'react'
-import type { Message, AgentResponse, PlanResponse, ClarificationResponse, ChatResponse } from '../types'
+import type { Message } from '../dto/message.dto'
+import type { AgentResponse, PlanResponse, ClarificationResponse, ChatResponse } from '../dto/agent-response.dto'
 import type { PlanContentDto } from '../../plans/types'
 import { PlanCard } from '../../plans/components/PlanCard'
 import { plansService } from '../../plans/services/plans.binding'
