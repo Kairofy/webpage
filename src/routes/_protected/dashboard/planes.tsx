@@ -9,6 +9,9 @@ import { parsePlansSearch } from '../../../features/plans/lib/plans.search'
 import { PlansPage } from '../../../features/plans/pages/PlansPage'
 
 export const Route = createFileRoute('/_protected/dashboard/planes')({
+  head: () => ({
+    meta: [{ title: 'Mis planes — Kairofy' }],
+  }),
   validateSearch: (search: Record<string, unknown>) => parsePlansSearch(search),
   loaderDeps: ({ search }) => ({ page: search.page }),
   pendingComponent: PlansPageSkeleton,

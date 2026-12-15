@@ -1,4 +1,6 @@
 import { createRouter } from '@tanstack/react-router'
+import { LoadError } from '@/components/organisms/LoadError'
+import { PageSkeleton } from '@/components/organisms/PageSkeleton'
 import { createQueryClient } from './queryClient'
 import { routeTree } from './routeTree.gen'
 
@@ -14,6 +16,12 @@ export function getRouter() {
     routeTree,
     context: { queryClient },
     scrollRestoration: true,
+    defaultPreload: 'intent',
+    defaultPreloadStaleTime: 30_000,
+    defaultPendingComponent: PageSkeleton,
+    defaultPendingMs: 200,
+    defaultPendingMinMs: 400,
+    defaultErrorComponent: () => <LoadError />,
   })
 
   return router
