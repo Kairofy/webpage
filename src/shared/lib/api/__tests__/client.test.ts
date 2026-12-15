@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { ApiClient } from "@/shared/lib/api/client"
 import {
   ApiError,
+  AuthenticationError,
   NotFoundError,
   ServerError,
   ValidationError,
@@ -67,6 +68,22 @@ describe("ApiClient", () => {
       type: "about:blank",
       title: "Bad Request",
     })
+  })
+
+  it("maps 401 responses to AuthenticationError", async () => {
+    fetchSpy.mockResolvedValue(
+      new Response(JSON.stringify({ title: "Unauthorized", status: 401 }), {
+        status: 401,
+        statusText: "Unauthorized",
+        headers: { "Content-Type": "application/problem+json" },
+      }),
+    )
+
+    const error = await client.get("/auth/me").catch((caught: unknown) => caught)
+
+    expect(error).toBeInstanceOf(AuthenticationError)
+    expect((error as AuthenticationError).status).toBe(401)
+    expect((error as AuthenticationError).problem?.title).toBe("Unauthorized")
   })
 
   it("maps 422 to ValidationError, 500 to ServerError and other 4xx to ApiError", async () => {
