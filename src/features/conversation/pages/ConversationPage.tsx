@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState, lazy, Suspense, useMemo } from 'react'
 import { useLocation, useNavigate, useParams } from '@tanstack/react-router'
 import { useQueryClient } from '@tanstack/react-query'
-import { sendMessage, loadMessages } from '../api'
-import type { Message, AgentResponse, ClarificationResponse, ChatResponse } from '../types'
+import { conversationsService } from '../services/conversations.binding'
+import type { Message } from '../dto/message.dto'
+import type { AgentResponse, ClarificationResponse, ChatResponse } from '../dto/agent-response.dto'
 import type { PlanContentDto } from '../../plans/types'
 import { MessageBubble } from '../components/MessageBubble'
 import { LoadingDots } from '../../../components/atoms/LoadingDots'
@@ -57,7 +58,7 @@ export const ConversationPage = () => {
       setIsLoading(true)
 
       try {
-        const envelope = await sendMessage(id, content)
+        const envelope = await conversationsService.sendMessage(id, content)
         const agentMsg: Message = {
           id: envelope.messageId,
           role: 'assistant',
@@ -99,7 +100,7 @@ export const ConversationPage = () => {
     void (async () => {
       setIsLoading(true)
       try {
-        const msgs = await loadMessages(id)
+        const msgs = await conversationsService.getMessages(id)
         if (active) setMessages(msgs)
       } catch (error) {
         console.error(error)
