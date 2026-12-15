@@ -28,6 +28,7 @@ dist-ssr
 # Local tooling artifacts
 .atl/
 .codegraph/
+.tanstack/
 
 # Local ODD task artifacts
 odd/
