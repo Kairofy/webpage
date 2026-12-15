@@ -5,6 +5,7 @@ import {
 } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { AUTH_INPUT_CLASS, AUTH_PRIMARY_BUTTON_CLASS } from './authFormStyles'
+import { getProblemMessage } from '@/shared/lib/api/errors'
 import { useRegister } from '../hooks/useRegister'
 import { OtpVerificationForm } from './OtpVerificationForm'
 
@@ -124,7 +125,7 @@ export const RegisterWizard = ({ onSwitchToLogin }: RegisterWizardProps) => {
 
       {register.error && (
         <div className="mb-8 p-5 rounded-xl border border-red-200 bg-red-50 text-red-700 text-sm">
-          {register.error.detail || 'Error al registrar'}
+          {getProblemMessage(register.error, 'Error al registrar')}
         </div>
       )}
 

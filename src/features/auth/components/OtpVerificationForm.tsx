@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent } from 'react'
 import { useNavigate } from '@tanstack/react-router'
+import { getProblemMessage } from '@/shared/lib/api/errors'
 import { AUTH_PRIMARY_BUTTON_CLASS } from './authFormStyles'
 import { useVerifyOtp, useResendOtp } from '../hooks/useRegister'
 
@@ -29,7 +30,7 @@ export const OtpVerificationForm = ({ onSuccess, onBack }: OtpVerificationFormPr
   const handleResend = () => {
     resendOtp.mutate(undefined, {
       onSuccess: () => alert('Código reenviado con éxito'),
-      onError: (err) => alert(err.detail || 'Error al reenviar')
+      onError: (err) => alert(getProblemMessage(err, 'Error al reenviar'))
     })
   }
 
@@ -58,7 +59,7 @@ export const OtpVerificationForm = ({ onSuccess, onBack }: OtpVerificationFormPr
 
       {error && (
         <div className="rounded-lg bg-red-50 p-3 text-center text-xs text-red-600 border border-red-100">
-          {error.detail || 'Error en la verificación'}
+          {getProblemMessage(error, 'Error en la verificación')}
         </div>
       )}
 

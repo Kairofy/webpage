@@ -1,75 +1,23 @@
 import { useMutation } from '@tanstack/react-query';
-import type { RegistrationRequest, RegistrationResponse, VerifyOtpRequest, ResendOtpResponse, ApiError } from '../types';
-
-const API_URL = import.meta.env.VITE_API_URL;
-
-async function registerUser(data: RegistrationRequest): Promise<RegistrationResponse> {
-  const response = await fetch(`${API_URL}/auth/register`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(data),
-    credentials: 'include',
-  });
-
-  const responseData = await response.json();
-
-  if (!response.ok) {
-    throw responseData as ApiError;
-  }
-
-  return responseData as RegistrationResponse;
-}
-
-async function verifyOtp(data: VerifyOtpRequest): Promise<void> {
-  const response = await fetch(`${API_URL}/auth/register/verify`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(data),
-    credentials: 'include',
-  });
-
-  if (!response.ok) {
-    const responseData = await response.json();
-    throw responseData as ApiError;
-  }
-}
-
-async function resendOtp(): Promise<ResendOtpResponse> {
-  const response = await fetch(`${API_URL}/auth/register/resend`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    credentials: 'include',
-  });
-
-  const responseData = await response.json();
-
-  if (!response.ok) {
-    throw responseData as ApiError;
-  }
-
-  return responseData as ResendOtpResponse;
-}
+import type { ApiError } from '@/shared/lib/api/errors';
+import type { RegistrationRequest, RegistrationResponse } from '../dto/registration.dto';
+import type { ResendOtpResponse, VerifyOtpRequest } from '../dto/verify-otp.dto';
+import { authService } from '../services/auth.binding';
 
 export function useRegister() {
   return useMutation<RegistrationResponse, ApiError, RegistrationRequest>({
-    mutationFn: registerUser,
+    mutationFn: (data) => authService.register(data),
   });
 }
 
 export function useVerifyOtp() {
   return useMutation<void, ApiError, VerifyOtpRequest>({
-    mutationFn: verifyOtp,
+    mutationFn: (data) => authService.verifyOtp(data),
   });
 }
 
 export function useResendOtp() {
   return useMutation<ResendOtpResponse, ApiError>({
-    mutationFn: resendOtp,
+    mutationFn: () => authService.resendOtp(),
   });
 }

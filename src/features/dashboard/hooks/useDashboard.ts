@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import type { DashboardSummary } from '../types'
-import type { ApiError } from '../../auth/types'
+import type { ApiError } from '@/shared/lib/api/errors'
 
 const API_URL = import.meta.env.VITE_API_URL
 

@@ -1,5 +1,5 @@
 import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query'
-import type { ApiError } from './features/auth/types'
+import type { ApiError } from '@/shared/lib/api/errors'
 
 function redirectToLoginOnUnauthorized(error: unknown) {
   const apiError = error as ApiError

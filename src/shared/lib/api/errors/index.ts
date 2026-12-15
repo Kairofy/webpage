@@ -1,5 +1,6 @@
 export { ApiError } from "./api-error"
 export { apiErrorFrom } from "./api-error-from"
+export { getProblemMessage } from "./get-problem-message"
 export { NotFoundError } from "./not-found-error"
 export { ServerError } from "./server-error"
 export { ValidationError } from "./validation-error"
