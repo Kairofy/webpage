@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, lazy, Suspense, useMemo } from 'react'
-import { useLocation, useNavigate, useParams } from 'react-router'
+import { useLocation, useNavigate, useParams } from '@tanstack/react-router'
 import { useQueryClient } from '@tanstack/react-query'
 import { sendMessage, loadMessages } from '../api'
 import type { Message, AgentResponse, ClarificationResponse, ChatResponse } from '../types'
@@ -16,7 +16,7 @@ type ConversationLocationState = {
 }
 
 export const ConversationPage = () => {
-  const { id } = useParams<{ id: string }>()
+  const { id } = useParams({ strict: false }) as { id?: string }
   const location = useLocation()
   const navigate = useNavigate()
   const queryClient = useQueryClient()
@@ -79,7 +79,7 @@ export const ConversationPage = () => {
 
   useEffect(() => {
     if (!id) {
-      navigate('/chat', { replace: true })
+      void navigate({ to: '/chat', replace: true })
     }
   }, [id, navigate])
 
@@ -123,7 +123,7 @@ export const ConversationPage = () => {
       hasSubmittedInitialPrompt.current = true
       setTimeout(() => {
         void handleSendMessage(initialMessage)
-        navigate(`/chat/${id}`, { replace: true, state: null })
+        void navigate({ to: '/chat/$id', params: { id }, replace: true, state: {} })
       }, 0)
     }
   }, [handleSendMessage, id, location.state, navigate])

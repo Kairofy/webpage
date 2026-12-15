@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useNavigate } from 'react-router';
+import { useNavigate } from '@tanstack/react-router';
 import type { LoginRequest, LoginResponse, ApiError } from '../types';
 
 const API_URL = import.meta.env.VITE_API_URL;
@@ -63,13 +63,13 @@ export function useLogout() {
     mutationFn: logoutUser,
     onSuccess: () => {
       queryClient.clear();
-      navigate('/login');
+      void navigate({ to: '/login' });
     },
     onError: () => {
       // Incluso si falla la petición al servidor (ej. cookie ya expiró),
       // limpiamos el cliente y redirigimos.
       queryClient.clear();
-      navigate('/login');
+      void navigate({ to: '/login' });
     }
   });
 }

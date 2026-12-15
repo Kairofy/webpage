@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router'
+import { useNavigate } from '@tanstack/react-router'
 import { RegisterWizard } from '../components/RegisterWizard'
 import { AuthPageShell } from '../layouts/AuthLayout'
 
@@ -7,7 +7,7 @@ export const RegisterPage = () => {
 
   return (
     <AuthPageShell titleId="register-title" titleText="Registro">
-      <RegisterWizard onSwitchToLogin={() => navigate('/login')} />
+      <RegisterWizard onSwitchToLogin={() => void navigate({ to: '/login' })} />
     </AuthPageShell>
   )
 }

@@ -3,7 +3,7 @@ import {
   useState,
   type ComponentProps,
 } from 'react'
-import { useNavigate } from 'react-router'
+import { useNavigate } from '@tanstack/react-router'
 import { AUTH_INPUT_CLASS, AUTH_PRIMARY_BUTTON_CLASS } from './authFormStyles'
 import { useRegister } from '../hooks/useRegister'
 import { OtpVerificationForm } from './OtpVerificationForm'
@@ -91,7 +91,7 @@ export const RegisterWizard = ({ onSwitchToLogin }: RegisterWizardProps) => {
             <div className="h-full rounded-full transition-all duration-700 ease-out" style={{ width: '100%', backgroundColor: 'rgb(233, 30, 99)' }} />
           </div>
         </div>
-        <OtpVerificationForm onSuccess={() => navigate('/dashboard')} onBack={() => setStep(1)} />
+        <OtpVerificationForm onSuccess={() => void navigate({ to: '/dashboard' })} onBack={() => setStep(1)} />
       </div>
     )
   }

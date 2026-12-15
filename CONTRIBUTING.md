@@ -49,7 +49,7 @@ Configure `VITE_API_URL` in `.env` to point at the local BFF (see `.env.example`
 Husky hooks are installed on `bun install` via the `prepare` script (or run `bun run prepare` manually):
 
 - `pre-commit`: `bunx lint-staged`, which runs ESLint on staged `*.{ts,tsx}` files.
-- `pre-push`: `bun run lint`, `bun run test`, and `bun run build`.
+- `pre-push`: `bun run lint`, `bun run test`, `bun run typecheck`, and `bun run build`.
 
 Use `--no-verify` only in emergencies.
 
@@ -60,5 +60,6 @@ Run the same checks as CI:
 ```sh
 bun run lint
 bun run test
+bun run typecheck
 bun run build
 ```
