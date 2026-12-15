@@ -34,6 +34,12 @@ fix(auth): handle expired cookie on initial session check
 
 ## Code organization
 
+### UI atomic design
+
+- Shared, domain-agnostic UI lives under `src/shared/components/{atoms,molecules,organisms}`; shared hooks under `src/shared/hooks/`; shared assets under `src/shared/assets/`; shared libraries under `src/shared/lib/`. Nothing in `src/shared/` may import from `src/features/` or `src/routes/`.
+- Each feature slice uses `components/atoms/`, `components/molecules/`, `components/organisms/`, `templates/` for page shells, `pages/`, `dto/`, `hooks/`, `lib/`, and `services/impl/`.
+- Prefer `@/shared/...` and feature aliases over deep relative paths; keep domain-specific components in their slice and promote to `shared` only when truly domain-agnostic.
+
 - Collections of related errors, objects, members, or entities expected to grow use a folder with one file per item and an `index.ts` barrel. API errors live under `src/shared/lib/api/errors/` (`api-error.ts`, `not-found-error.ts`, `validation-error.ts`, `server-error.ts`, `api-error-from.ts`).
 - Feature services use `services/<feature>.service.ts` for the contract, `services/impl/<feature>.service.impl.ts` for the concrete implementation, and `services/<feature>.binding.ts` for the binding. Do not use `*.api.service` naming.
 - Service method names describe the semantic operation (`get`, `getAll`, `save`, `remove`, etc.), not transport verbs like `list` or `persist`.

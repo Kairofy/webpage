@@ -1,4 +1,4 @@
-import { PLANS_PAGE_SIZE } from "../constants"
+import { PLANS_PAGE_SIZE } from "../../constants"
 
 const PlanCardSkeleton = () => (
   <div className="overflow-hidden rounded-xl border border-dashboard-outline/15 bg-dashboard-surface/88 animate-pulse">
