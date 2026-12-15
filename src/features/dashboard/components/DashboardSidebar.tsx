@@ -4,6 +4,7 @@ import { useLogout } from '../../auth/hooks/useLogin'
 import { useDashboard } from '../hooks/useDashboard'
 import { useSidebarTouch } from '../../../hooks/useSidebarTouch'
 import { useSidebarResize } from '../../../hooks/useSidebarResize'
+import { useMediaQuery } from '../../../hooks/useMediaQuery'
 import { useRecentConversations } from '../../conversation/hooks/useConversations'
 
 type NavItem = {
@@ -45,6 +46,7 @@ export const DashboardSidebar = ({ isMobileOpen, onMobileClose }: SidebarProps) 
     onClose: onMobileClose,
   })
 
+  const isDesktop = useMediaQuery('(min-width: 1024px)')
   useSidebarResize({ isMobileOpen, isExpanded })
 
   const handleLogout = (e: React.MouseEvent) => {
@@ -53,7 +55,7 @@ export const DashboardSidebar = ({ isMobileOpen, onMobileClose }: SidebarProps) 
   }
 
   const handleProfileClick = () => {
-    if (window.innerWidth < 1024) {
+    if (!isDesktop) {
       void navigate({ to: '/dashboard/ajustes' })
       onMobileClose?.()
     } else {
@@ -82,7 +84,7 @@ export const DashboardSidebar = ({ isMobileOpen, onMobileClose }: SidebarProps) 
         }}
         onClick={(e) => {
           if (isLogout) handleLogout(e)
-          if (window.innerWidth < 1024) {
+          if (!isDesktop) {
             onMobileClose?.()
           }
         }}
@@ -110,7 +112,7 @@ export const DashboardSidebar = ({ isMobileOpen, onMobileClose }: SidebarProps) 
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
         style={{
-          width: isMobileOpen ? (window.innerWidth >= 1024 ? '256px' : '85%') : '0',
+          width: isMobileOpen ? (isDesktop ? '256px' : '85%') : '0',
           transform: isMobileOpen ? `translateX(${touchOffset}px)` : 'translateX(-100%)',
         }}
         className={`fixed inset-y-0 left-0 z-50 flex flex-col border-r border-dashboard-outline/15 bg-dashboard-background/95 py-8 shadow-[0_12px_40px_rgba(29,27,26,0.06)] backdrop-blur-md transition-all duration-300 ease-in-out overflow-hidden
@@ -140,7 +142,7 @@ export const DashboardSidebar = ({ isMobileOpen, onMobileClose }: SidebarProps) 
               </span>
               <Link
                 to="/chat"
-                onClick={() => window.innerWidth < 1024 && onMobileClose?.()}
+                onClick={() => !isDesktop && onMobileClose?.()}
                 className="text-[10px] text-dashboard-text-main/40 hover:text-dashboard-primary transition-colors"
               >
                 Ver todas
@@ -167,7 +169,7 @@ export const DashboardSidebar = ({ isMobileOpen, onMobileClose }: SidebarProps) 
                     key={conv.id}
                     to="/chat/$id"
                     params={{ id: conv.id }}
-                    onClick={() => window.innerWidth < 1024 && onMobileClose?.()}
+                    onClick={() => !isDesktop && onMobileClose?.()}
                     className="flex items-center gap-3 rounded-lg px-4 py-2 text-xs transition-all"
                     activeProps={{
                       className: 'bg-dashboard-primary/10 text-dashboard-primary font-medium',

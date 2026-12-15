@@ -5,16 +5,10 @@ interface UseSidebarResizeProps {
   isExpanded: boolean;
 }
 
-export const useSidebarResize = ({ isMobileOpen, isExpanded }: UseSidebarResizeProps) => {
+export const useSidebarResize = ({ isMobileOpen }: UseSidebarResizeProps) => {
   useEffect(() => {
-    const handleResize = () => {
-      // Logic for future resize-specific side effects can go here
-    };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, [isMobileOpen, isExpanded]);
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  useEffect(() => {
     const updateSidebarWidth = () => {
       const isDesktop = window.innerWidth >= 1024;
       if (isDesktop) {
@@ -30,5 +24,5 @@ export const useSidebarResize = ({ isMobileOpen, isExpanded }: UseSidebarResizeP
     updateSidebarWidth();
     window.addEventListener('resize', updateSidebarWidth);
     return () => window.removeEventListener('resize', updateSidebarWidth);
-  }, [isExpanded, isMobileOpen]);
+  }, [isMobileOpen]);
 };
