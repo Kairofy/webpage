@@ -53,16 +53,6 @@ export type PlanContentDto = {
   is_persisted?: boolean
 }
 
-export type PlanCardApi = {
-  id: string
-  title: string
-  duration_days: number
-  budget_total: number
-  budget_currency: string
-  created_at: string
-  is_persisted?: boolean
-}
-
 // ── Legacy UI types (kept for backwards compat with PlanMap internals) ────────
 
 export type ExternalLinks = {

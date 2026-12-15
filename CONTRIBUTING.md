@@ -36,6 +36,7 @@ fix(auth): handle expired cookie on initial session check
 
 - Collections of related errors, objects, members, or entities expected to grow use a folder with one file per item and an `index.ts` barrel. API errors live under `src/shared/lib/api/errors/` (`api-error.ts`, `not-found-error.ts`, `validation-error.ts`, `server-error.ts`, `api-error-from.ts`).
 - Feature services use `services/<feature>.service.ts` for the contract, `services/impl/<feature>.service.impl.ts` for the concrete implementation, and `services/<feature>.binding.ts` for the binding. Do not use `*.api.service` naming.
+- Service method names describe the semantic operation (`get`, `getAll`, `save`, `remove`, etc.), not transport verbs like `list` or `persist`.
 
 ## Local development
 

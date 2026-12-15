@@ -1,11 +1,8 @@
-import { useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
-import { usePlans } from '../hooks/usePlans'
-import type { PlanCardApi } from '../types'
+import { PLANS_PAGE_SIZE } from '../constants'
+import type { PlanCardApi } from '../dto/plan-card.dto'
 import manizalesBackground from '../../../assets/manizales_background.jpg'
 import { PlanCard } from '../components/PlanCard'
-
-const LIMIT = 6
 
 function formatPlanDate(created_at: string, duration_days: number): string {
   const start = new Date(created_at)
@@ -51,35 +48,18 @@ const EmptyState = () => {
   )
 }
 
-const PlanCardSkeleton = () => (
-  <div className="overflow-hidden rounded-xl border border-dashboard-outline/15 bg-dashboard-surface/88 animate-pulse">
-    <div className="h-56 bg-dashboard-outline/10 sm:h-64" />
-    <div className="space-y-4 p-6 sm:p-7">
-      <div className="h-6 w-3/4 rounded-lg bg-dashboard-outline/10" />
-      <div className="h-4 w-1/2 rounded-lg bg-dashboard-outline/8" />
-      <div className="h-4 w-1/3 rounded-lg bg-dashboard-outline/8" />
-    </div>
-  </div>
-)
+type PlansPageProps = {
+  plans: PlanCardApi[]
+  page: number
+  isFetching: boolean
+  onPageChange: (page: number) => void
+}
 
-export const PlansPage = () => {
-  const [page, setPage] = useState(0)
-  const { data: plans, isLoading, isFetching } = usePlans(page, LIMIT)
-
-  const hasPrev = page > 0
-  const hasNext = (plans?.length ?? 0) >= LIMIT
+export const PlansPage = ({ plans, page, isFetching, onPageChange }: PlansPageProps) => {
+  const hasPrev = page > 1
+  const hasNext = plans.length >= PLANS_PAGE_SIZE
 
   const renderContent = () => {
-    if (isLoading) {
-      return (
-        <div className="grid grid-cols-1 gap-7 md:grid-cols-2 xl:grid-cols-3">
-          {Array.from({ length: LIMIT }).map((_, i) => (
-            <PlanCardSkeleton key={i} />
-          ))}
-        </div>
-      )
-    }
-
     if (!plans || plans.length === 0) {
       return <EmptyState />
     }
@@ -106,7 +86,7 @@ export const PlansPage = () => {
         {(hasPrev || hasNext) && (
           <div className="flex items-center justify-center gap-4 pt-10">
             <button
-              onClick={() => setPage((p) => p - 1)}
+              onClick={() => onPageChange(page - 1)}
               disabled={!hasPrev || isFetching}
               className="inline-flex items-center gap-2 rounded-full border border-dashboard-outline/20 bg-dashboard-surface/40 px-5 py-2.5 text-sm text-dashboard-text-main/70 transition-all hover:bg-dashboard-outline/10 hover:text-dashboard-text-main disabled:pointer-events-none disabled:opacity-30"
             >
@@ -115,11 +95,11 @@ export const PlansPage = () => {
             </button>
 
             <span className="text-xs text-dashboard-text-main/40 tabular-nums">
-              Página {page + 1}
+              Página {page}
             </span>
 
             <button
-              onClick={() => setPage((p) => p + 1)}
+              onClick={() => onPageChange(page + 1)}
               disabled={!hasNext || isFetching}
               className="inline-flex items-center gap-2 rounded-full border border-dashboard-outline/20 bg-dashboard-surface/40 px-5 py-2.5 text-sm text-dashboard-text-main/70 transition-all hover:bg-dashboard-outline/10 hover:text-dashboard-text-main disabled:pointer-events-none disabled:opacity-30"
             >
