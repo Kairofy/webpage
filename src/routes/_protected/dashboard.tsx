@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { DashboardLayout } from '../../features/dashboard/layouts/DashboardLayout'
+import { DashboardTemplate } from '../../features/dashboard/templates/DashboardTemplate'
 
 export const Route = createFileRoute('/_protected/dashboard')({
-  component: DashboardLayout,
+  component: DashboardTemplate,
 })

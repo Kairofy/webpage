@@ -1,6 +1,6 @@
 import { useNavigate } from '@tanstack/react-router'
-import { RegisterWizard } from '../components/RegisterWizard'
-import { AuthPageShell } from '../layouts/AuthLayout'
+import { RegisterWizard } from '../components/organisms/RegisterWizard'
+import { AuthPageShell } from '../templates/AuthTemplate'
 
 export const RegisterPage = () => {
   const navigate = useNavigate()

@@ -4,9 +4,9 @@ import {
   type ComponentProps,
 } from 'react'
 import { useNavigate } from '@tanstack/react-router'
-import { AUTH_INPUT_CLASS, AUTH_PRIMARY_BUTTON_CLASS } from './authFormStyles'
+import { AUTH_INPUT_CLASS, AUTH_PRIMARY_BUTTON_CLASS } from '../../lib/authFormStyles'
 import { getProblemMessage } from '@/shared/lib/api/errors'
-import { useRegister } from '../hooks/useRegister'
+import { useRegister } from '../../hooks/useRegister'
 import { OtpVerificationForm } from './OtpVerificationForm'
 
 type RegisterWizardProps = {

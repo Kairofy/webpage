@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Outlet } from '@tanstack/react-router'
-import { DashboardSidebar } from '../components/DashboardSidebar'
-import { DashboardTopBar } from '../components/DashboardTopBar'
+import { DashboardSidebar } from '../components/organisms/DashboardSidebar'
+import { DashboardTopBar } from '../components/organisms/DashboardTopBar'
 
-export const DashboardLayout = () => {
+export const DashboardTemplate = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
 
   return (

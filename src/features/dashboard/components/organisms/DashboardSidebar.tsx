@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { useNavigate, Link } from '@tanstack/react-router'
-import { useLogout } from '../../auth/hooks/useLogin'
-import { useDashboard } from '../hooks/useDashboard'
+import { useLogout } from '@/features/auth/hooks/useLogin'
+import { useDashboard } from '../../hooks/useDashboard'
 import { useSidebarTouch } from '@/features/dashboard/hooks/useSidebarTouch'
 import { useSidebarResize } from '@/features/dashboard/hooks/useSidebarResize'
 import { useMediaQuery } from '@/shared/hooks/useMediaQuery'
-import { useRecentConversations } from '../../conversation/hooks/useConversations'
+import { useRecentConversations } from '@/features/conversation/hooks/useConversations'
 
 type NavItem = {
   label: string
