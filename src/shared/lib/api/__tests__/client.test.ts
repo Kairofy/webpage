@@ -45,6 +45,30 @@ describe("ApiClient", () => {
     expect((error as ApiError).isMissing()).toBe(true)
   })
 
+  it("ignores non-standard and invalid standard members", async () => {
+    fetchSpy.mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          type: 123,
+          title: "Bad Request",
+          status: "400",
+          detail: ["invalid"],
+          instance: null,
+          trace_id: "ignored",
+        }),
+        { status: 400, statusText: "Bad Request" },
+      ),
+    )
+
+    const error = await client.get("/auth/me").catch((caught: unknown) => caught)
+
+    expect(error).toBeInstanceOf(ApiError)
+    expect((error as ApiError).problem).toEqual({
+      type: "about:blank",
+      title: "Bad Request",
+    })
+  })
+
   it("maps 422 to ValidationError, 500 to ServerError and other 4xx to ApiError", async () => {
     fetchSpy
       .mockResolvedValueOnce(new Response("", { status: 422, statusText: "Unprocessable Entity" }))

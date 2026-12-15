@@ -67,7 +67,7 @@ export class ApiClient {
     options: RequestInit & { params?: QueryParams } = {},
   ): Promise<T> {
     if (!this.baseUrl) {
-      throw new ApiError("No se pudo conectar con el servidor", null, null)
+      throw new ApiError(null, null)
     }
 
     const { params, ...init } = options
@@ -85,16 +85,11 @@ export class ApiClient {
         credentials: "include",
       })
     } catch {
-      throw new ApiError(`No se pudo conectar con el servidor - ${path}`, null, null)
+      throw new ApiError(null, null)
     }
 
     if (!res.ok) {
-      throw apiErrorFrom({
-        status: res.status,
-        statusText: res.statusText,
-        body: await res.text().catch(() => ""),
-        path,
-      })
+      throw apiErrorFrom(res.status, await res.text().catch(() => ""))
     }
 
     if (res.status === 204) return undefined as T

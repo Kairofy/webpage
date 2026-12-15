@@ -32,6 +32,11 @@ fix(auth): handle expired cookie on initial session check
 - Fill in the PR template, including verification evidence and the `Risk:` line when the ODD workflow requires it.
 - Use the repository's current package manager: `bun`.
 
+## Code organization
+
+- Collections of related errors, objects, members, or entities expected to grow use a folder with one file per item and an `index.ts` barrel. API errors live under `src/shared/lib/api/errors/` (`api-error.ts`, `not-found-error.ts`, `validation-error.ts`, `server-error.ts`, `api-error-from.ts`).
+- Feature services use `services/<feature>.service.ts` for the contract, `services/impl/<feature>.service.impl.ts` for the concrete implementation, and `services/<feature>.binding.ts` for the binding. Do not use `*.api.service` naming.
+
 ## Local development
 
 The frontend is an SPA served by Vite/TanStack Start tooling in SPA mode. The backend runs separately from the infrastructure stack (docker-compose or Kubernetes/Minikube).
