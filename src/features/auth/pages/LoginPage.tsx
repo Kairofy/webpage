@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
-import { AuthPageShell } from '../layouts/AuthLayout'
-import { LoginForm } from '../components/LoginForm'
-import { OtpVerificationForm } from '../components/OtpVerificationForm'
+import { AuthPageShell } from '../templates/AuthTemplate'
+import { LoginForm } from '../components/organisms/LoginForm'
+import { OtpVerificationForm } from '../components/organisms/OtpVerificationForm'
 
 export const LoginPage = () => {
   const navigate = useNavigate()

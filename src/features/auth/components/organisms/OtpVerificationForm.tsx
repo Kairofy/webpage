@@ -1,8 +1,8 @@
 import { useState, type ChangeEvent } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { getProblemMessage } from '@/shared/lib/api/errors'
-import { AUTH_PRIMARY_BUTTON_CLASS } from './authFormStyles'
-import { useVerifyOtp, useResendOtp } from '../hooks/useRegister'
+import { AUTH_PRIMARY_BUTTON_CLASS } from '../../lib/authFormStyles'
+import { useVerifyOtp, useResendOtp } from '../../hooks/useRegister'
 
 type OtpVerificationFormProps = {
   onSuccess?: () => void

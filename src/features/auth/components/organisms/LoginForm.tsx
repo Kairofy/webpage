@@ -1,11 +1,11 @@
 import { useState, useMemo, type ComponentProps } from 'react'
-import { SocialButtons } from './SocialButtons'
+import { SocialButtons } from '../molecules/SocialButtons'
 import {
   AUTH_INPUT_CLASS,
   AUTH_MUTED_TEXT_LINK_CLASS,
   AUTH_PRIMARY_BUTTON_CLASS,
-} from './authFormStyles'
-import { useLogin } from '../hooks/useLogin'
+} from '../../lib/authFormStyles'
+import { useLogin } from '../../hooks/useLogin'
 
 type LoginFormProps = {
   onSwitchToRegister: () => void
