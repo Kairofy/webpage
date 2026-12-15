@@ -4,7 +4,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import type { PlanContentDto, PlanStopApi } from '../types';
 import type { MapRef } from 'react-map-gl/maplibre';
 import { getStopsAsLineString } from '../utils';
-import useDarkMode from '../../../hooks/useDarkMode';
+import useDarkMode from '@/shared/hooks/useDarkMode';
 
 interface PlanMapProps {
   plan: PlanContentDto;

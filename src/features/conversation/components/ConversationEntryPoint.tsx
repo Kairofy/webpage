@@ -1,6 +1,6 @@
-import TypewriterHeading from '../../../components/TypewriterHeading'
+import TypewriterHeading from '@/shared/components/molecules/TypewriterHeading'
 import { QuickPromptButton } from './QuickPromptButton'
-import { useIsMobile } from '../../../hooks/useMediaQuery'
+import { useIsMobile } from '@/shared/hooks/useMediaQuery'
 
 type ConversationEntryPointProps = {
   phrases: string[]

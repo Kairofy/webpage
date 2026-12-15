@@ -1,6 +1,6 @@
 import { createRouter } from '@tanstack/react-router'
-import { LoadError } from '@/components/organisms/LoadError'
-import { PageSkeleton } from '@/components/organisms/PageSkeleton'
+import { LoadError } from '@/shared/components/organisms/LoadError'
+import { PageSkeleton } from '@/shared/components/organisms/PageSkeleton'
 import { createQueryClient } from './queryClient'
 import { routeTree } from './routeTree.gen'
 

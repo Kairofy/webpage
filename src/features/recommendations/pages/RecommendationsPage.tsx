@@ -1,4 +1,4 @@
-import manizalesBackground from '../../../assets/manizales_background.jpg'
+import manizalesBackground from '@/shared/assets/manizales_background.jpg'
 import { RecommendationSpotCard } from '../components/RecommendationSpotCard'
 import { TopRouteCard } from '../components/TopRouteCard'
 

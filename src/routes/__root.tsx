@@ -10,9 +10,9 @@ import {
   createRootRouteWithContext,
   useRouter,
 } from '@tanstack/react-router'
-import { LoadError } from '@/components/organisms/LoadError'
+import { LoadError } from '@/shared/components/organisms/LoadError'
 import appCss from '../index.css?url'
-import useDarkMode from '../hooks/useDarkMode'
+import useDarkMode from '@/shared/hooks/useDarkMode'
 
 function NotFoundComponent() {
   return (

@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { useNavigate, Link } from '@tanstack/react-router'
 import { useLogout } from '../../auth/hooks/useLogin'
 import { useDashboard } from '../hooks/useDashboard'
-import { useSidebarTouch } from '../../../hooks/useSidebarTouch'
-import { useSidebarResize } from '../../../hooks/useSidebarResize'
-import { useMediaQuery } from '../../../hooks/useMediaQuery'
+import { useSidebarTouch } from '@/features/dashboard/hooks/useSidebarTouch'
+import { useSidebarResize } from '@/features/dashboard/hooks/useSidebarResize'
+import { useMediaQuery } from '@/shared/hooks/useMediaQuery'
 import { useRecentConversations } from '../../conversation/hooks/useConversations'
 
 type NavItem = {
