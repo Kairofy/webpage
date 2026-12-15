@@ -2,7 +2,7 @@ import React from 'react'
 import type { Message, AgentResponse, PlanResponse, ClarificationResponse, ChatResponse } from '../types'
 import type { PlanContentDto } from '../../plans/types'
 import { PlanCard } from '../../plans/components/PlanCard'
-import { persistPlan } from '../../plans/api'
+import { plansService } from '../../plans/services/plans.binding'
 
 interface MessageBubbleProps {
   message: Message
@@ -17,7 +17,7 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({ message, onSelectP
   const isUser = message.role === 'user'
 
   const handlePersistPlan = async (planId: string) => {
-    await persistPlan(planId)
+    await plansService.save(planId)
   }
 
   const renderAssistantContent = () => {
