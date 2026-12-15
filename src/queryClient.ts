@@ -14,6 +14,9 @@ export function createQueryClient() {
   return new QueryClient({
     defaultOptions: {
       queries: {
+        staleTime: 60_000,
+        gcTime: 5 * 60_000,
+        refetchOnWindowFocus: false,
         retry: (failureCount, error) => {
           const apiError = error as ApiError
           if (apiError?.status === 401) return false
