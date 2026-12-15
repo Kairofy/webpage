@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import useDarkMode from '../../../hooks/useDarkMode';
+import useDarkMode from '@/shared/hooks/useDarkMode';
 
 type SettingsTab = 'general' | 'privacy';
 

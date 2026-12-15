@@ -1,7 +1,7 @@
 import { useNavigate } from '@tanstack/react-router'
 import { PLANS_PAGE_SIZE } from '../constants'
 import type { PlanCardApi } from '../dto/plan-card.dto'
-import manizalesBackground from '../../../assets/manizales_background.jpg'
+import manizalesBackground from '@/shared/assets/manizales_background.jpg'
 import { PlanCard } from '../components/PlanCard'
 
 function formatPlanDate(created_at: string, duration_days: number): string {

@@ -6,7 +6,7 @@ import type { Message } from '../dto/message.dto'
 import type { AgentResponse, ClarificationResponse, ChatResponse } from '../dto/agent-response.dto'
 import type { PlanContentDto } from '../../plans/types'
 import { MessageBubble } from '../components/MessageBubble'
-import { LoadingDots } from '../../../components/atoms/LoadingDots'
+import { LoadingDots } from '@/shared/components/atoms/LoadingDots'
 
 const PlanMap = lazy(() =>
   import('../../plans/components/PlanMap').then((module) => ({ default: module.PlanMap })),

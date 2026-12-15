@@ -1,5 +1,5 @@
 import type { PropsWithChildren } from 'react'
-import manizalesBackground from '../../../assets/manizales_background.jpg'
+import manizalesBackground from '@/shared/assets/manizales_background.jpg'
 
 const AUTH_BACKGROUND_IMAGE = manizalesBackground
 
